@@ -348,6 +348,10 @@
     .map-zoom-chips button { border: 0; background: #eff6ff; color: var(--blue); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .map-pop img { width: 220px; max-width: 100%; height: 140px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 6px; }
     .map-pop b { font-size: 14px; }
+    .map-nav { display: flex; gap: 5px; margin-top: 8px; }
+    .map-nav a { flex: 1; text-align: center; background: var(--blue); color: #fff !important; text-decoration: none; border-radius: 10px; padding: 7px 2px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .map-nav a.alt { background: #eff6ff; color: var(--blue) !important; }
+    .map-stops .go { margin-left: auto; flex: 0 0 auto; background: var(--blue); color: #fff; text-decoration: none; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; }
     .map-pop small { display: block; color: #64748b; font-size: 10.5px; margin-top: 4px; }
     .map-stops .ph { flex: 0 0 40px; height: 40px; border-radius: 10px; background: #f1f5f9 center/cover no-repeat; display: grid; place-items: center; font-size: 20px; }
     .modal-backdrop {
@@ -696,7 +700,7 @@
       <div class="map-zoom-chips" id="map-zoom-chips"></div>
       <p class="gps-msg" id="gps-msg" hidden></p>
       <div id="trip-map"></div>
-      <p class="map-note">사진 동그라미 = 들르는 곳, 왼쪽 위 숫자 = 그날 순서입니다. 지도를 확대하면 이름표가 모두 보여요. 선은 장소끼리 곧게 이은 것이라 실제 길과 다릅니다. 🏨는 호텔(크로스라이프 하카타 텐진)이고, 좌표는 구글 지도 기준입니다. 📍 내 위치는 휴대폰 안에서만 쓰이고 어디에도 저장·전송되지 않아요.</p>
+      <p class="map-note">사진 동그라미 = 들르는 곳, 왼쪽 위 숫자 = 그날 순서입니다. 지도를 확대하면 이름표가 모두 보여요. 선은 장소끼리 곧게 이은 것이라 실제 길과 다릅니다. 🏨는 호텔(크로스라이프 하카타 텐진)이고, 좌표는 구글 지도 기준입니다. 핀을 누르면 🚶 걸어서 · 🚇 대중교통 · 🚕 차로 구글맵 길안내가 지금 위치에서 시작돼요. 📍 내 위치는 휴대폰 안에서만 쓰이고 어디에도 저장·전송되지 않아요.</p>
       <ol class="map-stops" id="map-stops"></ol>
     </section>
 
@@ -1521,10 +1525,12 @@
       return L.divIcon({ className: '', iconSize: [0, 0], iconAnchor: [0, 0],
         html: `<div class="mk${hotel ? ' mk-hotel' : ''}${p.big ? ' mk-big' : ''}" style="--c:${color};${p.dx ? `margin-left:${p.dx}px` : ''}"><div class="mk-ph" ${pic}>${p.photo ? '' : p.emoji}</div>${n ? `<div class="mk-no">${n}</div>` : ''}<div class="mk-lb">${p.short}</div></div>` });
     }
-    function popup(title, sub, p) {
+    const navUrl = (ll, mode) => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=${mode}`;
+    const navBox = ll => `<div class="map-nav"><a href="${navUrl(ll, 'walking')}" target="_blank" rel="noopener">🚶 걸어서</a><a class="alt" href="${navUrl(ll, 'transit')}" target="_blank" rel="noopener">🚇 대중교통</a><a class="alt" href="${navUrl(ll, 'driving')}" target="_blank" rel="noopener">🚕 차로</a></div>`;
+    function popup(title, sub, p, ll) {
       const img = p.photo ? `<img src="${p.photo.large}" alt="${p.photo.name}" loading="lazy">` : '';
       const credit = p.photo ? `<small>사진: ${p.photo.artist} · ${p.photo.license}</small>` : '';
-      return `<div class="map-pop">${img}<b>${title}</b><br>${sub}${credit}</div>`;
+      return `<div class="map-pop">${img}<b>${title}</b><br>${sub}${ll ? navBox(ll) : ''}${credit}</div>`;
     }
     function zoomClass() { document.getElementById('trip-map').classList.toggle('z-low', map.getZoom() < 15); }
     function draw(day) {
@@ -1534,7 +1540,7 @@
       if (layer) layer.remove();
       layer = L.layerGroup().addTo(map);
       L.marker(H, { icon: card('#0f172a', 0, { photo: ph('hotelcl'), emoji: '🏨', short: '호텔' }, true), zIndexOffset: 1000 })
-        .bindPopup(popup('🏨 호텔', '크로스라이프 하카타 텐진 · 하루의 출발과 귀가', { photo: ph('hotelcl') }), { maxWidth: 240 }).addTo(layer);
+        .bindPopup(popup('🏨 호텔', '크로스라이프 하카타 텐진 · 하루의 출발과 귀가', { photo: ph('hotelcl') }, H), { maxWidth: 240 }).addTo(layer);
       const bounds = [H];
       const items = [];
       const seen = {};
@@ -1554,7 +1560,7 @@
           let mk;
           if (seen[k]) { mk = seen[k]; }
           else {
-            mk = L.marker(ll, { icon: card(x.color, day === 0 ? '' : n, p), riseOnHover: true }).bindPopup(popup(label, sub, p), { maxWidth: 240 }).addTo(layer);
+            mk = L.marker(ll, { icon: card(x.color, day === 0 ? '' : n, p), riseOnHover: true }).bindPopup(popup(label, sub, p, ll), { maxWidth: 240 }).addTo(layer);
             seen[k] = mk;
           }
           items.push({ x, n, t, name, p, m: mk });
@@ -1562,8 +1568,8 @@
       });
       map.fitBounds(bounds, { padding: [40, 40], animate: false });
       zoomClass();
-      list.innerHTML = items.map((it, i) => `<li data-i="${i}"><span class="num" style="background:${it.x.color}">${it.n}</span><span class="ph" ${it.p.photo ? `style="background-image:url('${it.p.photo.thumb}')"` : ''}>${it.p.photo ? '' : it.p.emoji}</span><span><span class="t">${day === 0 ? it.x.label.split(' ')[0] : (it.t || '')}</span> ${it.name}</span></li>`).join('');
-      list.onclick = e => { const li = e.target.closest('li'); if (!li) return; const it = items[+li.dataset.i]; map.setView(it.m.getLatLng(), 17); it.m.openPopup(); document.getElementById('trip-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      list.innerHTML = items.map((it, i) => `<li data-i="${i}"><span class="num" style="background:${it.x.color}">${it.n}</span><span class="ph" ${it.p.photo ? `style="background-image:url('${it.p.photo.thumb}')"` : ''}>${it.p.photo ? '' : it.p.emoji}</span><span><span class="t">${day === 0 ? it.x.label.split(' ')[0] : (it.t || '')}</span> ${it.name}</span><a class="go" href="${navUrl([it.m.getLatLng().lat, it.m.getLatLng().lng], 'walking')}" target="_blank" rel="noopener">🧭 길안내</a></li>`).join('');
+      list.onclick = e => { if (e.target.closest('a')) return; const li = e.target.closest('li'); if (!li) return; const it = items[+li.dataset.i]; map.setView(it.m.getLatLng(), 17); it.m.openPopup(); document.getElementById('trip-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     }
     function init() {
       if (typeof L === 'undefined') { document.getElementById('trip-map').innerHTML = '<p style="padding:16px">지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; return; }
