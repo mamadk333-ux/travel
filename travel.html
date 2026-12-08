@@ -317,6 +317,35 @@
     .tab-button .icon { display: block; font-size: 20px; margin-bottom: 1px; }
     .tab-button.active { color: var(--blue); }
 
+    .map-day-buttons { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; }
+    .map-day-buttons button { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: #334155; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .map-day-buttons button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    #trip-map { height: 58vh; min-height: 340px; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; z-index: 0; }
+    .map-note { margin: 8px 2px 10px; color: #64748b; font-size: 12px; line-height: 1.5; }
+    .map-stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .map-stops li { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; cursor: pointer; font-size: 13px; }
+    .map-stops .num { flex: 0 0 26px; height: 26px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 900; }
+    .map-stops .t { color: #64748b; font-size: 12px; font-weight: 700; min-width: 42px; }
+    .map-pin { width: 26px; height: 26px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 900; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(15,23,42,.35); }
+    .map-hotel { font-size: 22px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(15,23,42,.4)); }
+    .bottom-nav { grid-template-columns: repeat(5, 1fr) !important; }
+    .mk { position: relative; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -24px); width: max-content; }
+    .mk-ph { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--c); background: #fff center/cover no-repeat; box-shadow: 0 3px 8px rgba(15,23,42,.35); display: grid; place-items: center; font-size: 24px; }
+    .mk-no { position: absolute; top: -6px; left: calc(50% - 32px); width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-size: 12px; font-weight: 900; display: grid; place-items: center; border: 2px solid #fff; }
+    .mk-lb { margin-top: 3px; background: rgba(255,255,255,.95); border: 1.5px solid var(--c); color: #0f172a; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 1px 4px rgba(15,23,42,.2); }
+    .mk-hotel .mk-ph { border-color: #0f172a; font-size: 26px; }
+    .mk-hotel .mk-lb { border-color: #0f172a; background: #0f172a; color: #fff; }
+    .z-low .mk-ph { width: 30px; height: 30px; border-width: 2px; font-size: 16px; }
+    .z-low .mk { transform: translate(-50%, -15px); }
+    .z-low .mk-no { width: 18px; height: 18px; font-size: 10px; top: -5px; left: calc(50% - 24px); }
+    .z-low .mk-lb { display: none; }
+    .z-low .mk-hotel .mk-lb, .z-low .mk-big .mk-lb { display: block; }
+    .map-zoom-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 2px 8px; }
+    .map-zoom-chips button { border: 0; background: #eff6ff; color: var(--blue); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .map-pop img { width: 220px; max-width: 100%; height: 140px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 6px; }
+    .map-pop b { font-size: 14px; }
+    .map-pop small { display: block; color: #64748b; font-size: 10.5px; margin-top: 4px; }
+    .map-stops .ph { flex: 0 0 40px; height: 40px; border-radius: 10px; background: #f1f5f9 center/cover no-repeat; display: grid; place-items: center; font-size: 20px; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -426,6 +455,8 @@
       .event.past .event-card, .hop.past summary { opacity: 1; }
     }
   </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body>
   <main class="app">
@@ -650,8 +681,21 @@
       <p class="smallprint">인스타그램 답장이 없으면 매장 전화 또는 공식 예약 페이지로 다시 확인하세요. 연말연시 특별 영업시간은 12월 초에 한 번 더 확인하는 것이 안전합니다.</p>
     </section>
 
+    <section class="panel" id="map-panel">
+      <div class="section-head">
+        <h2 class="date">후쿠오카 동선 지도</h2>
+        <p class="route">일차를 누르면 그날 동선만 보여요</p>
+      </div>
+      <div class="map-day-buttons" id="map-day-buttons"></div>
+      <div class="map-zoom-chips" id="map-zoom-chips"></div>
+      <div id="trip-map"></div>
+      <p class="map-note">사진 동그라미 = 들르는 곳, 왼쪽 위 숫자 = 그날 순서입니다. 지도를 확대하면 이름표가 모두 보여요. 선은 장소끼리 곧게 이은 것이라 실제 길과 다릅니다. 🏨는 호텔(크로스라이프 하카타 텐진)이고, 좌표는 구글 지도 기준입니다.</p>
+      <ol class="map-stops" id="map-stops"></ol>
+    </section>
+
     <nav class="bottom-nav" aria-label="주 메뉴">
       <button class="tab-button active" data-panel="schedule"><span class="icon">🗓️</span>일정</button>
+      <button class="tab-button" data-panel="map"><span class="icon">🗺️</span>지도</button>
       <button class="tab-button" data-panel="info"><span class="icon">📘</span>여행정보</button>
       <button class="tab-button" data-panel="checklist"><span class="icon">✅</span>체크리스트</button>
       <button class="tab-button" data-panel="sns"><span class="icon">📷</span>식당 SNS</button>
@@ -727,7 +771,10 @@
       kanno: {"name": "칸노코히 커피와 빵", "thumb": "images/kanno-thumb.jpg", "large": "images/kanno.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"},
       iwatayacdg: {"name": "이와타야 본점과 꼼데가르송 매장 위치", "thumb": "images/iwataya-cdg-thumb.jpg", "large": "images/iwataya-cdg.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"},
       ashinaga: {"name": "아시나가 입구", "thumb": "images/ashinaga-thumb.jpg", "large": "images/ashinaga.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"},
-      taketora: {"name": "히토쿠치 교자 타케토라 외관", "thumb": "images/taketora-thumb.jpg", "large": "images/taketora.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"}
+      taketora: {"name": "히토쿠치 교자 타케토라 외관", "thumb": "images/taketora-thumb.jpg", "large": "images/taketora.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"},
+      hotelcl: {"name": "크로스라이프 하카타 텐진 입구", "thumb": "images/hotel-crosslife-thumb.jpg", "large": "images/hotel-crosslife.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"},
+      montbell: {"name": "몽벨 텐진점 입구", "thumb": "images/montbell-tenjin-thumb.jpg", "large": "images/montbell-tenjin.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"},
+      beautyyouth: {"name": "뷰티앤유스 매장 입구", "thumb": "images/beautyyouth-thumb.jpg", "large": "images/beautyyouth.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"}
     };
 
     // 택시 기사님께 보여줄 일본어 목적지
@@ -758,7 +805,7 @@
       '에어부산 BX0509 · 부산→후쿠오카': { badge: 'confirmed', critical: true },
       '입국 수속 · 짐 찾기': {},
       '공항 → 호텔 이동': { place: 'hotel' },
-      '체크인 · 짐 정리': { badge: 'confirmed' },
+      '체크인 · 짐 정리': { badge: 'confirmed', photo: 'hotelcl' },
       '호텔 → 빵스톡 텐진점': { place: 'painstock' },
       '빵스톡 텐진점 · 영업 시 방문': { badge: 'check', icon: '🥐', place: 'painstock', ig: 'painstock', igThumb: 'painstock' },
       '원조 하카타 멘타이쥬 저녁 · 1순위': { badge: 'reserve', icon: '🍚', place: 'mentaiju', ig: 'mentaiju', igThumb: 'mentaiju' },
@@ -773,9 +820,9 @@
       '오호리공원 → 텐진': { place: 'solaria' },
       '텐진 점심 · 현장 선택': { badge: 'check', icon: '🍣', place: 'solaria', ig: 'hyoutan', igThumb: 'hyoutan' },
       '이와타야 본점 · 꼼데가르송': { icon: '🖤', photo: 'iwatayacdg' },
-      '솔라리아 플라자 2층 · 뷰티앤유스': { icon: '👕' },
+      '솔라리아 플라자 2층 · 뷰티앤유스': { icon: '👕', photo: 'beautyyouth' },
       '케고신사': { photo: 'kego' },
-      '텐진 쇼핑 · 몽벨': { photo: 'tenjin', badge: 'check' },
+      '텐진 쇼핑 · 몽벨': { photo: 'montbell', badge: 'check' },
       '텐진 지하상가': { icon: '🛍️', photo: 'tenchika' },
       '미나 텐진 · 유니클로 · 로프트 (선택)': { icon: '🏬', photo: 'mina' },
       '호텔 휴식 · 아기 낮잠': { icon: '😴' },
@@ -1380,5 +1427,119 @@
     renderChecklist();
     applyNow();
   </script>
+  <script>
+  (function () {
+    const H = [33.5877974, 130.4067145];
+    // [이름, 위도, 경도, 사진키(photos), 사진 없을 때 그림, 지도 이름표, 멀리 있어 늘 이름표 표시]
+    const P = {
+      airport: ['후쿠오카공항 국제선', 33.583849, 130.444176, 'fukair', '✈️', '후쿠오카공항', 1],
+      painstock: ['빵스톡 텐진점', 33.5916517, 130.4040419, 'painstock', '🥐', '빵스톡'],
+      mentaiju: ['원조 하카타 멘타이쥬', 33.5912507, 130.404067, 'mentaiju', '🍱', '멘타이쥬'],
+      toffee: ['TOFFEE park', 33.592068, 130.4043927, 'toffee', '☕', 'TOFFEE'],
+      deaibashi: ['나카스강 · 후쿠하쿠 만남 다리', 33.5921636, 130.4051074, 'nakasu', '🌉', '나카스강'],
+      canal: ['캐널시티 분수쇼', 33.5897402, 130.4109402, 'canal', '⛲', '캐널시티'],
+      musashiza: ['스미게키조 무사시자 (선택)', 33.5877896, 130.403946, 'musasiza', '🔥', '무사시자'],
+      sumiyoshi: ['스미요시 신사', 33.5858948, 130.4136385, 'sumiyoshi', '⛩️', '스미요시 신사'],
+      ohori: ['오호리공원 스타벅스', 33.5868433, 130.3781996, 'ohori', '🌳', '오호리공원', 1],
+      hyoutan: ['텐진 점심 · 효탄 스시 (솔라리아)', 33.5897505, 130.3989819, 'hyoutan', '🍣', '효탄 스시'],
+      iwataya: ['이와타야 본점 · 꼼데가르송', 33.588842, 130.397425, 'iwatayacdg', '🛍️', '이와타야'],
+      by: ['뷰티앤유스', 33.5890234, 130.3986403, 'beautyyouth', '👕', '뷰티앤유스'],
+      montbell: ['몽벨', 33.5878551, 130.398327, 'montbell', '🏔️', '몽벨'],
+      tenchika: ['텐진 지하상가 (남쪽 칼디 → 북쪽 끝까지)', 33.588149, 130.401265, 'tenchika', '🛍️', '텐진 지하상가'],
+      parco: ['파르코', 33.5907445, 130.3986652, 'parco', '🏬', '파르코'],
+      onebldg: ['원 후쿠오카 빌딩 · Bshop · 칸노코히', 33.5911487, 130.39945, 'bshop', '🏢', '원 빌딩'],
+      ikkei: ['이나바쵸 잇케이 · 저녁', 33.591512, 130.4005285, 'ikkei', '🍚', '잇케이'],
+      ashinaga: ['아시나가 · 맥주', 33.5872838, 130.4075335, 'ashinaga', '🍺', '아시나가'],
+      lalaport: ['라라포트 후쿠오카 · 건담', 33.5645229, 130.4383199, 'lalaport', '🤖', '라라포트', 1],
+      oishi: ['오오이시 스미요시점 · 모츠나베', 33.5841667, 130.4133333, 'oishi', '🍲', '오오이시'],
+      taketora: ['타케토라 교자 · 맥주', 33.5880133, 130.4066819, 'taketora', '🥟', '타케토라'],
+      riverain: ['하카타 리버레인 · 호빵맨 박물관 · 아시아 미술관', 33.5951049, 130.4058425, 'anpanman', '🧸', '호빵맨 박물관'],
+      mina: ['미나 텐진 (선택)', 33.5927599, 130.3985129, 'mina', '🏬', '미나 텐진'],
+      sashisu: ['사시스 텐진점 · 저녁', 33.5866579, 130.3999967, 'sashisu', '🍣', '사시스'],
+      donki: ['돈키호테 텐진본점', 33.5863485, 130.3980199, 'donki', '🐧', '돈키호테']
+    };
+    const DAYS = [
+      { d: 1, label: '1일차 12/30', color: '#ef4444', stops: [['airport','15:00'],['H','16:40'],['painstock','17:35'],['mentaiju','18:00'],['toffee','19:00'],['deaibashi','19:40'],['canal','20:00'],['musashiza','20:30'],['H','21:40']] },
+      { d: 2, label: '2일차 12/31', color: '#2563eb', stops: [['H','09:25'],['sumiyoshi','09:40'],['ohori','10:30'],['hyoutan','12:30'],['iwataya','13:40'],['by','14:05'],['montbell','14:25'],['tenchika','14:50'],['parco','15:40'],['onebldg','16:25'],['ikkei','17:10'],['H','18:50'],['ashinaga','19:00']] },
+      { d: 3, label: '3일차 1/1', color: '#16a34a', stops: [['H','10:00'],['lalaport','10:30'],['H','14:00'],['oishi','18:30'],['H','20:20'],['taketora','20:30']] },
+      { d: 4, label: '4일차 1/2', color: '#9333ea', stops: [['H','09:40'],['riverain','10:00'],['H','13:30'],['mina','15:30'],['sashisu','17:30'],['donki','19:05'],['H','20:20']] },
+      { d: 5, label: '5일차 1/3', color: '#f59e0b', stops: [['H','08:40'],['airport','09:10']] }
+    ];
+    const ZOOMS = [
+      { days: [0, 2], label: '🔍 텐진 쇼핑 구역 크게', c: [33.5897, 130.3993], z: 17 },
+      { days: [0, 1, 3, 4], label: '🔍 나카스·호텔 주변 크게', c: [33.5900, 130.4065], z: 16 },
+      { days: [0, 4], label: '🔍 텐진 저녁 구역 크게', c: [33.5890, 130.3992], z: 16 }
+    ];
+    const ph = k => (k && typeof photos !== 'undefined' && photos[k]) ? photos[k] : null;
+    let map, layer, current = 0;
+    const btnBox = document.getElementById('map-day-buttons');
+    const chipBox = document.getElementById('map-zoom-chips');
+    const list = document.getElementById('map-stops');
+    btnBox.innerHTML = ['<button data-day="0" class="active">전체</button>'].concat(DAYS.map(x => `<button data-day="${x.d}">${x.label}</button>`)).join('');
+    function card(color, n, p, hotel) {
+      const pic = p.photo ? `style="background-image:url('${p.photo.thumb}')"` : '';
+      return L.divIcon({ className: '', iconSize: [0, 0], iconAnchor: [0, 0],
+        html: `<div class="mk${hotel ? ' mk-hotel' : ''}${p.big ? ' mk-big' : ''}" style="--c:${color}"><div class="mk-ph" ${pic}>${p.photo ? '' : p.emoji}</div>${n ? `<div class="mk-no">${n}</div>` : ''}<div class="mk-lb">${p.short}</div></div>` });
+    }
+    function popup(title, sub, p) {
+      const img = p.photo ? `<img src="${p.photo.large}" alt="${p.photo.name}" loading="lazy">` : '';
+      const credit = p.photo ? `<small>사진: ${p.photo.artist} · ${p.photo.license}</small>` : '';
+      return `<div class="map-pop">${img}<b>${title}</b><br>${sub}${credit}</div>`;
+    }
+    function zoomClass() { document.getElementById('trip-map').classList.toggle('z-low', map.getZoom() < 15); }
+    function draw(day) {
+      current = day;
+      btnBox.querySelectorAll('button').forEach(b => b.classList.toggle('active', +b.dataset.day === day));
+      chipBox.innerHTML = ZOOMS.map((z, i) => z.days.includes(day) ? `<button data-z="${i}">${z.label}</button>` : '').join('');
+      if (layer) layer.remove();
+      layer = L.layerGroup().addTo(map);
+      L.marker(H, { icon: card('#0f172a', 0, { photo: ph('hotelcl'), emoji: '🏨', short: '호텔' }, true), zIndexOffset: 1000 })
+        .bindPopup(popup('🏨 호텔', '크로스라이프 하카타 텐진 · 하루의 출발과 귀가', { photo: ph('hotelcl') }), { maxWidth: 240 }).addTo(layer);
+      const bounds = [H];
+      const items = [];
+      const seen = {};
+      DAYS.filter(x => day === 0 || x.d === day).forEach(x => {
+        const pts = x.stops.map(([k]) => k === 'H' ? H : [P[k][1], P[k][2]]);
+        L.polyline(pts, { color: x.color, weight: 5, opacity: .75, dashArray: day === 0 ? '8 7' : null }).addTo(layer);
+        let n = 0;
+        x.stops.forEach(([k, t]) => {
+          if (k === 'H') return;
+          n++;
+          const [name, lat, lng, pk, emoji, short, big] = P[k];
+          const p = { photo: ph(pk), emoji, short, big };
+          const ll = [lat, lng];
+          bounds.push(ll);
+          const label = `${x.label} · ${n}번`;
+          const sub = `${t ? t + ' ' : ''}${name}`;
+          let mk;
+          if (seen[k]) { mk = seen[k]; }
+          else {
+            mk = L.marker(ll, { icon: card(x.color, day === 0 ? '' : n, p), riseOnHover: true }).bindPopup(popup(label, sub, p), { maxWidth: 240 }).addTo(layer);
+            seen[k] = mk;
+          }
+          items.push({ x, n, t, name, p, m: mk });
+        });
+      });
+      map.fitBounds(bounds, { padding: [40, 40], animate: false });
+      zoomClass();
+      list.innerHTML = items.map((it, i) => `<li data-i="${i}"><span class="num" style="background:${it.x.color}">${it.n}</span><span class="ph" ${it.p.photo ? `style="background-image:url('${it.p.photo.thumb}')"` : ''}>${it.p.photo ? '' : it.p.emoji}</span><span><span class="t">${day === 0 ? it.x.label.split(' ')[0] : (it.t || '')}</span> ${it.name}</span></li>`).join('');
+      list.onclick = e => { const li = e.target.closest('li'); if (!li) return; const it = items[+li.dataset.i]; map.setView(it.m.getLatLng(), 17); it.m.openPopup(); document.getElementById('trip-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    }
+    function init() {
+      if (typeof L === 'undefined') { document.getElementById('trip-map').innerHTML = '<p style="padding:16px">지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; return; }
+      if (!map) {
+        map = L.map('trip-map', { scrollWheelZoom: false });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+        map.on('zoomend', zoomClass);
+        draw(0);
+      }
+      setTimeout(() => { map.invalidateSize(); draw(current); }, 60);
+    }
+    btnBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b && map) draw(+b.dataset.day); });
+    chipBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b && map) { const z = ZOOMS[+b.dataset.z]; map.setView(z.c, z.z); } });
+    document.querySelector('.bottom-nav').addEventListener('click', e => { const b = e.target.closest('[data-panel]'); if (b && b.dataset.panel === 'map') init(); });
+  })();
+  </script>
+
 </body>
 </html>
