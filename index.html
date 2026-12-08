@@ -789,27 +789,46 @@
       beautyyouth: {"name": "뷰티앤유스 매장 입구", "thumb": "images/beautyyouth-thumb.jpg", "large": "images/beautyyouth.jpg", "page": "", "artist": "가족이 고른 사진", "license": "직접 제공", "source": "가족 제공 사진"}
     };
 
-    // 택시 기사님께 보여줄 일본어 목적지
-    const places = {
-      hotel: { ja: 'クロスライフ博多天神', addr: '', ko: '크로스라이프 하카타 텐진 (호텔)' },
-      fukair: { ja: '福岡空港 国際線ターミナル', addr: '', ko: '후쿠오카공항 국제선 터미널' },
-      painstock: { ja: 'パンストック 天神店', addr: '福岡市中央区西中洲6-17', ko: '빵스톡 텐진점' },
-      mentaiju: { ja: '元祖博多めんたい重 西中洲店', addr: '', ko: '원조 하카타 멘타이쥬 (니시나카스)' },
+    // ★ 장소 정보는 여기 한 곳에서만 관리합니다.
+    //   ja/addr/ko: 택시 기사님께 보여줄 일본어 목적지
+    //   lat/lng: 구글 지도에서 확인한 좌표 · photo: photos 키 · short: 지도 이름표
+    //   일정(tripDays)의 각 일정에 spot: '키' 를 적으면 지도 동선이 자동으로 만들어집니다.
+    const spots = {
+      hotel: { ja: 'クロスライフ博多天神', addr: '', ko: '크로스라이프 하카타 텐진 (호텔)', name: '크로스라이프 하카타 텐진 (호텔)', lat: 33.5877974, lng: 130.4067145, photo: 'hotelcl', emoji: '🏨', short: '호텔' },
+      fukair: { ja: '福岡空港 国際線ターミナル', addr: '', ko: '후쿠오카공항 국제선 터미널', name: '후쿠오카공항 국제선', lat: 33.583849, lng: 130.444176, photo: 'fukair', emoji: '✈️', short: '후쿠오카공항', big: 1 },
+      painstock: { ja: 'パンストック 天神店', addr: '福岡市中央区西中洲6-17', ko: '빵스톡 텐진점', name: '빵스톡 텐진점', lat: 33.5916517, lng: 130.4040419, photo: 'painstock', emoji: '🥐', short: '빵스톡' },
+      mentaiju: { ja: '元祖博多めんたい重 西中洲店', addr: '', ko: '원조 하카타 멘타이쥬 (니시나카스)', name: '원조 하카타 멘타이쥬', lat: 33.5912507, lng: 130.404067, photo: 'mentaiju', emoji: '🍱', short: '멘타이쥬' },
+      toffee: { ko: 'TOFFEE park', name: 'TOFFEE park', lat: 33.592068, lng: 130.4043927, photo: 'toffee', emoji: '☕', short: 'TOFFEE' },
+      deaibashi: { ko: '후쿠하쿠 만남 다리', name: '나카스강 · 후쿠하쿠 만남 다리', lat: 33.5921636, lng: 130.4051074, photo: 'nakasu', emoji: '🌉', short: '나카스강' },
+      canal: { ko: '캐널시티 하카타', name: '캐널시티 분수쇼', lat: 33.5897402, lng: 130.4109402, photo: 'canal', emoji: '⛲', short: '캐널시티' },
+      musashiza: { ko: '스미게키조 무사시자', name: '스미게키조 무사시자 (선택)', lat: 33.5877896, lng: 130.403946, photo: 'musasiza', emoji: '🔥', short: '무사시자' },
+      sumiyoshi: { ja: '住吉神社', addr: '福岡市博多区住吉3-1-51', ko: '스미요시 신사', name: '스미요시 신사', lat: 33.5858948, lng: 130.4136385, photo: 'sumiyoshi', emoji: '⛩️', short: '스미요시 신사' },
+      ohori: { ja: 'スターバックス 福岡大濠公園店', addr: '', ko: '오호리공원 스타벅스', name: '오호리공원 스타벅스', lat: 33.5868433, lng: 130.3781996, photo: 'ohori', emoji: '🌳', short: '오호리공원', big: 1 },
+      solaria: { ja: 'ソラリアステージ（天神）', addr: '', ko: '텐진 솔라리아 스테이지 (효탄 회전초밥)', name: '텐진 점심 · 효탄 스시 (솔라리아)', lat: 33.5897505, lng: 130.3989819, photo: 'hyoutan', emoji: '🍣', short: '효탄 스시' },
+      iwataya: { ko: '이와타야 본점', name: '이와타야 본점 · 꼼데가르송', lat: 33.588842, lng: 130.397425, photo: 'iwatayacdg', emoji: '🛍️', short: '이와타야' },
+      by: { ko: '뷰티앤유스 (솔라리아 플라자 2층)', name: '뷰티앤유스', lat: 33.5890234, lng: 130.3986403, photo: 'beautyyouth', emoji: '👕', short: '뷰티앤유스' },
+      montbell: { ko: '몽벨 텐진점', name: '몽벨', lat: 33.5878551, lng: 130.398327, photo: 'montbell', emoji: '🏔️', short: '몽벨' },
+      tenchika: { ko: '텐진 지하상가', name: '텐진 지하상가 (남쪽 칼디 → 북쪽 끝까지)', lat: 33.588149, lng: 130.401265, photo: 'tenchika', emoji: '🛍️', short: '텐진 지하상가' },
+      parco: { ko: '후쿠오카 파르코', name: '파르코', lat: 33.5907445, lng: 130.3986652, photo: 'parco', emoji: '🏬', short: '파르코' },
+      onebldg: { ko: '원 후쿠오카 빌딩', name: '원 후쿠오카 빌딩 · Bshop · 칸노코히', lat: 33.5911487, lng: 130.39945, photo: 'bshop', emoji: '🏢', short: '원 빌딩' },
+      ikkei: { ja: '因幡町 一慶', addr: '福岡市中央区天神1-10-20 天神ビジネスセンター B2F', ko: '이나바쵸 잇케이', name: '이나바쵸 잇케이 · 저녁', lat: 33.591512, lng: 130.4005285, photo: 'ikkei', emoji: '🍚', short: '잇케이' },
+      ashinaga: { ko: '아시나가', name: '아시나가 · 맥주', lat: 33.5872838, lng: 130.4075335, photo: 'ashinaga', emoji: '🍺', short: '아시나가' },
+      lalaport: { ja: 'ららぽーと福岡', addr: '', ko: '라라포트 후쿠오카', name: '라라포트 후쿠오카 · 건담', lat: 33.5645229, lng: 130.4383199, photo: 'lalaport', emoji: '🤖', short: '라라포트', big: 1 },
+      oishi: { ja: '牛もつ鍋 おおいし 住吉店', addr: '福岡市博多区住吉4-8-21', ko: '오오이시 스미요시점', name: '오오이시 스미요시점 · 모츠나베', lat: 33.5841667, lng: 130.4133333, photo: 'oishi', emoji: '🍲', short: '오오이시' },
+      mario: { ja: '春吉立呑 STAND MARIO', addr: '福岡市中央区春吉3-16-17 エステートモア天神アトリエ 101', ko: '스탠드 마리오 (호텔 옆)', name: '스탠드 마리오 · 저녁 후보 (오오이시 대신)', lat: 33.5879773, lng: 130.4069843, photo: 'mario', emoji: '🍝', short: '마리오(후보)', dx: 50 },
+      taketora: { ko: '히토쿠치 교자 타케토라', name: '타케토라 교자 · 맥주', lat: 33.5880133, lng: 130.4066819, photo: 'taketora', emoji: '🥟', short: '타케토라', dx: -50 },
+      riverain: { ja: '博多リバレイン（アンパンマンこどもミュージアム）', addr: '', ko: '하카타 리버레인 (호빵맨 박물관·아시아 미술관)', name: '호빵맨 어린이 박물관 (하카타 리버레인 5·6층)', lat: 33.5951049, lng: 130.4058425, photo: 'anpanman', emoji: '🧸', short: '호빵맨 박물관', dx: -46 },
+      asianart: { ko: '후쿠오카 아시아 미술관', name: '후쿠오카 아시아 미술관 (같은 리버레인 건물 7·8층)', lat: 33.595182, lng: 130.4058401, photo: 'asianart', emoji: '🖼️', short: '아시아 미술관', dx: 46 },
+      mina: { ko: '미나 텐진', name: '미나 텐진 (선택)', lat: 33.5927599, lng: 130.3985129, photo: 'mina', emoji: '🏬', short: '미나 텐진' },
+      sashisu: { ja: 'すし酒場 さしす 天神店', addr: '福岡市中央区今泉1-13-21', ko: '사시스 텐진점 (이마이즈미)', name: '사시스 텐진점 · 저녁', lat: 33.5866579, lng: 130.3999967, photo: 'sashisu', emoji: '🍣', short: '사시스' },
+      donki: { ja: 'ドン・キホーテ 天神本店', addr: '', ko: '돈키호테 텐진본점', name: '돈키호테 텐진본점', lat: 33.5863485, lng: 130.3980199, photo: 'donki', emoji: '🐧', short: '돈키호테' },
+      // 좌표 없이 택시 안내용으로만 남은 장소
       uoden: { ja: '博多シーフード うお田 西中洲店', addr: '福岡市中央区西中洲4-17', ko: '우오덴 서나카스점' },
-      sumiyoshi: { ja: '住吉神社', addr: '福岡市博多区住吉3-1-51', ko: '스미요시 신사' },
-      ohori: { ja: 'スターバックス 福岡大濠公園店', addr: '', ko: '오호리공원 스타벅스' },
-      solaria: { ja: 'ソラリアステージ（天神）', addr: '', ko: '텐진 솔라리아 스테이지 (효탄 회전초밥)' },
-      ikkei: { ja: '因幡町 一慶', addr: '福岡市中央区天神1-10-20 天神ビジネスセンター B2F', ko: '이나바쵸 잇케이' },
       hakata: { ja: '博多駅（博多口）', addr: '', ko: '하카타역' },
       yufuinst: { ja: '由布院駅', addr: '', ko: '유후인역' },
-      oishi: { ja: '牛もつ鍋 おおいし 住吉店', addr: '福岡市博多区住吉4-8-21', ko: '오오이시 스미요시점' },
-      lalaport: { ja: 'ららぽーと福岡', addr: '', ko: '라라포트 후쿠오카' },
-      sashisu: { ja: 'すし酒場 さしす 天神店', addr: '福岡市中央区今泉1-13-21', ko: '사시스 텐진점 (이마이즈미)' },
-      donki: { ja: 'ドン・キホーテ 天神本店', addr: '', ko: '돈키호테 텐진본점' },
-      unagi: { ja: '京から鰻 赤坂店', addr: '福岡市中央区舞鶴3-8-1 まいづる中央ビル', ko: '쿄카라우나기 아카사카점' },
-      mario: { ja: '春吉立呑 STAND MARIO', addr: '福岡市中央区春吉3-16-17 エステートモア天神アトリエ 101', ko: '스탠드 마리오 (호텔 옆)' },
-      riverain: { ja: '博多リバレイン（アンパンマンこどもミュージアム）', addr: '', ko: '하카타 리버레인 (호빵맨 박물관·아시아 미술관)' }
+      unagi: { ja: '京から鰻 赤坂店', addr: '福岡市中央区舞鶴3-8-1 まいづる中央ビル', ko: '쿄카라우나기 아카사카점' }
     };
+    const places = spots; // 택시 안내 코드가 쓰는 이름
 
     // 일정 카드 보강: 배지 · 사진/아이콘 · 놓치면 안 되는 시간 · 택시 목적지
     // badge: reserve(예약 필요) check(영업 확인) option(선택) confirmed(확정)
@@ -1003,17 +1022,17 @@
         events: [
           { time: '11:30', type: 'transit', title: '김해공항 국제선 도착', desc: '성인 4명·11개월 아기 수속 시간 확보\n여권·e-ticket·아기용품은 한 가방에 정리\n🍼 수유실: 출국 전 3층 KT로밍센터 근처 / 출국 후 2층 4번 탑승구 근처', detail: '김해공항 국제선 유아·임산부 휴게실 (한국공항공사 공식 안내)\n\n• 출국 전(일반대합실): 국제선 3층 KT로밍센터 근처 — 세면대·소파·음수기·공기청정기\n• 출국 후(격리대합실): 국제선 2층 4번 탑승구 근처(네일숍 옆) — 세면대·소파·정수기\n\n• 영유아 동반 고객은 우선 보안검색대 이용 가능, 유모차도 X-ray 검색\n• 탑승구 앞에서 승무원 안내에 따라 우선 탑승 가능\n• 유모차 대여는 국제선 1·2층 안내데스크(보안검색 전까지만)' },
           { time: '14:00–15:00', type: 'flight', title: '에어부산 BX0509 · 부산→후쿠오카', desc: '김해공항 국제선 → 후쿠오카공항 국제선 터미널 · 직항 1시간\n이코노미 · 성인 1인당 위탁수하물 15kg · 아기 수하물은 운임별 확인', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Airport+International+Terminal' },
-          { time: '15:00–16:10', type: 'transit', title: '입국 수속 · 짐 찾기', desc: '후쿠오카공항 국제선 터미널 1층 도착\n성인 4명·11개월 아기 입국 수속과 수하물 수령 시간 확보\n🍼 수유실: 국제선 1층 2곳 (수유 부스·온수기·기저귀 교환대)' },
+          { time: '15:00–16:10', type: 'transit', title: '입국 수속 · 짐 찾기', spot: 'fukair', desc: '후쿠오카공항 국제선 터미널 1층 도착\n성인 4명·11개월 아기 입국 수속과 수하물 수령 시간 확보\n🍼 수유실: 국제선 1층 2곳 (수유 부스·온수기·기저귀 교환대)' },
           { time: '16:10–16:40', type: 'transit', title: '공항 → 호텔 이동', desc: '성인 4명과 아기, 캐리어를 고려해 대형 택시 우선\n차량이 없으면 일반 택시 2대로 나눠 이동', map: 'https://www.google.com/maps/dir/?api=1&origin=Fukuoka+Airport+International+Terminal&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' },
-          { time: '16:40–17:20', type: 'hotel', title: '체크인 · 짐 정리', desc: '컴포트 트윈 금연 2실 · 성인 4명\n아기침대·침대가드와 다음 날 조식 시간을 프런트에서 확인', map: 'https://www.google.com/maps/search/?api=1&query=CROSS+LIFE+Hakata+Tenjin' },
+          { time: '16:40–17:20', type: 'hotel', title: '체크인 · 짐 정리', spot: 'hotel', desc: '컴포트 트윈 금연 2실 · 성인 4명\n아기침대·침대가드와 다음 날 조식 시간을 프런트에서 확인', map: 'https://www.google.com/maps/search/?api=1&query=CROSS+LIFE+Hakata+Tenjin' },
           { time: '17:20–17:35', type: 'transit', title: '호텔 → 빵스톡 텐진점', desc: '니시나카스 방향으로 도보 또는 짧은 택시 이동\n도착이 늦으면 빵스톡을 생략하고 멘타이쥬로 바로 이동', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Pain+Stock+Tenjin&travelmode=walking' },
-          { time: '17:35–17:50', type: 'cafe', title: '빵스톡 텐진점 · 영업 시 방문', desc: 'stock パンストック天神店 · 西中洲6-17\n명란 프랑스 등 포장 위주로 빠르게 구매\n12월 30일 휴무·매진이면 미련 없이 바로 멘타이쥬로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Pain+Stock+Tenjin', detail: '빵스톡 텐진점 조건부 방문\n\n• 공식 계정: @pain_stock_tenjin\n• 일반 영업: 08:00–19:00, 빵 소진 시 조기 종료\n• 과거 연말에는 12월 30일부터 휴무한 사례가 있음\n• 방문 전 인스타그램 DM으로 12월 30일 영업 여부 확인\n• 멘타이쥬·우오덴과 같은 니시나카스 권역이라 문을 닫았으면 바로 다음 일정으로 이동하세요.' },
-          { time: '18:00–19:00', type: 'meal', title: '원조 하카타 멘타이쥬 저녁 · 1순위', desc: '元祖博多めんたい重 · 西中洲店 · 명란 덮밥(멘타이쥬) 전문점\n18:00 성인 4명·아기 1명 웹 예약(17시 이후 예약 가능)\n예약 없이 가면 30분~2시간 대기할 수 있음\n만석이거나 대기가 길면 2순위 우오덴으로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Ganso+Hakata+Mentaiju', detail: '첫날 저녁 후보\n\n1순위: 원조 하카타 멘타이쥬\n• 공식 계정: @ganso_hakata_mentaiju\n• 17시 이후 웹 예약 가능, 예약 없으면 대기가 길 수 있음\n\n2순위: 우오덴 서나카스점\n• TableCheck로 예약 가능\n• 공식 계정: @hakata_seafood_uoden\n\n두 곳 모두 니시나카스 동선이라 이후 TOFFEE park와 나카스강으로 연결하기 좋습니다. 아기와 부모님이 함께하므로 30분 이상 대기하면 2순위로 이동하세요.' },
-          { time: '19:00–19:40', type: 'cafe', title: 'TOFFEE park', desc: '저녁 식당에서 도보 약 5분 · 강변 카페\n저녁 일찍 닫을 수 있어 당일 19시 영업 여부 확인\n문을 닫았다면 외관만 보고 나카스강으로 이동', map: 'https://www.google.com/maps/dir/?api=1&origin=Ganso+Hakata+Mentaiju&destination=TOFFEE+park+Fukuoka&travelmode=walking' },
-          { time: '19:40–20:00', type: 'sight', title: '나카스강 야경 산책', desc: 'TOFFEE park에서 캐널시티 방향으로 짧게 이동\n겨울 강바람이 강하면 산책 시간을 줄이기', map: 'https://www.google.com/maps/dir/?api=1&origin=TOFFEE+park+Fukuoka&destination=Canal+City+Hakata&travelmode=walking' },
-          { time: '20:00–20:20', type: 'view', title: '캐널시티 야간 분수쇼', desc: '공유 자료 추천은 20시 전후 아쿠아 파노라마\n12월 30일 실제 공연 시각은 당일 안내판에서 확인\n🍼 가장 가까운 수유실: 노스빌딩 B1F 나카스 쪽 입구 근처 (조유기 있음)', map: 'https://www.google.com/maps/search/?api=1&query=Canal+City+Hakata', detail: '캐널시티 하카타 수유 코너 (공식 안내)\n\n• 노스빌딩 B1F 나카스 쪽 입구 근처 — 문 달린 개인 수유실·아기 침대 2대·조유기·어린이 화장실 ← 나카스강에서 들어올 때 가장 가까움\n• 사우스빌딩 B1F 오파 「반다이남코 Cross Store」 안 — 커튼 개인실 2실·아기 침대 2대\n• 사우스빌딩 3F 「Alpen FUKUOKA」 안 — 커튼 개인실 2실·아기 침대 2대·조유기\n• 이스트빌딩 1F — 잠금 개인 수유실 1실\n• 비즈니스센터빌딩 3F — 잠금 개인 수유실 1실\n• 노스빌딩 2F 엘리베이터홀 근처 — 여자 화장실 안 커튼 수유 공간\n\n유모차 무료 대여: 센터워크 1F 종합 인포메이션 (10:00–20:30, 신분증 필요)' },
-          { time: '20:30–21:30', type: 'meal', title: '선택 · 스미게키조 무사시자 술 한잔', desc: '선택 일정 · 이동한 첫날 밤이라 아기와 부모님 상태가 좋을 때만\n아기 동반 입장·흡연 여부를 미리 확인하고, 어렵다면 아기와 부모님은 호텔로 먼저 복귀\n피곤하면 편의점에서 가볍게 사서 호텔에서 대체', map: 'https://www.google.com/maps/search/?api=1&query=Sumigekijo+Musashiza+Fukuoka' },
-          { time: '21:40', type: 'hotel', title: '호텔 복귀', desc: '아기 목욕·수유 후 취침\n다음 날 오호리공원용 아기띠와 방한용품 준비' }
+          { time: '17:35–17:50', type: 'cafe', title: '빵스톡 텐진점 · 영업 시 방문', spot: 'painstock', desc: 'stock パンストック天神店 · 西中洲6-17\n명란 프랑스 등 포장 위주로 빠르게 구매\n12월 30일 휴무·매진이면 미련 없이 바로 멘타이쥬로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Pain+Stock+Tenjin', detail: '빵스톡 텐진점 조건부 방문\n\n• 공식 계정: @pain_stock_tenjin\n• 일반 영업: 08:00–19:00, 빵 소진 시 조기 종료\n• 과거 연말에는 12월 30일부터 휴무한 사례가 있음\n• 방문 전 인스타그램 DM으로 12월 30일 영업 여부 확인\n• 멘타이쥬·우오덴과 같은 니시나카스 권역이라 문을 닫았으면 바로 다음 일정으로 이동하세요.' },
+          { time: '18:00–19:00', type: 'meal', title: '원조 하카타 멘타이쥬 저녁 · 1순위', spot: 'mentaiju', desc: '元祖博多めんたい重 · 西中洲店 · 명란 덮밥(멘타이쥬) 전문점\n18:00 성인 4명·아기 1명 웹 예약(17시 이후 예약 가능)\n예약 없이 가면 30분~2시간 대기할 수 있음\n만석이거나 대기가 길면 2순위 우오덴으로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Ganso+Hakata+Mentaiju', detail: '첫날 저녁 후보\n\n1순위: 원조 하카타 멘타이쥬\n• 공식 계정: @ganso_hakata_mentaiju\n• 17시 이후 웹 예약 가능, 예약 없으면 대기가 길 수 있음\n\n2순위: 우오덴 서나카스점\n• TableCheck로 예약 가능\n• 공식 계정: @hakata_seafood_uoden\n\n두 곳 모두 니시나카스 동선이라 이후 TOFFEE park와 나카스강으로 연결하기 좋습니다. 아기와 부모님이 함께하므로 30분 이상 대기하면 2순위로 이동하세요.' },
+          { time: '19:00–19:40', type: 'cafe', title: 'TOFFEE park', spot: 'toffee', desc: '저녁 식당에서 도보 약 5분 · 강변 카페\n저녁 일찍 닫을 수 있어 당일 19시 영업 여부 확인\n문을 닫았다면 외관만 보고 나카스강으로 이동', map: 'https://www.google.com/maps/dir/?api=1&origin=Ganso+Hakata+Mentaiju&destination=TOFFEE+park+Fukuoka&travelmode=walking' },
+          { time: '19:40–20:00', type: 'sight', title: '나카스강 야경 산책', spot: 'deaibashi', desc: 'TOFFEE park에서 캐널시티 방향으로 짧게 이동\n겨울 강바람이 강하면 산책 시간을 줄이기', map: 'https://www.google.com/maps/dir/?api=1&origin=TOFFEE+park+Fukuoka&destination=Canal+City+Hakata&travelmode=walking' },
+          { time: '20:00–20:20', type: 'view', title: '캐널시티 야간 분수쇼', spot: 'canal', desc: '공유 자료 추천은 20시 전후 아쿠아 파노라마\n12월 30일 실제 공연 시각은 당일 안내판에서 확인\n🍼 가장 가까운 수유실: 노스빌딩 B1F 나카스 쪽 입구 근처 (조유기 있음)', map: 'https://www.google.com/maps/search/?api=1&query=Canal+City+Hakata', detail: '캐널시티 하카타 수유 코너 (공식 안내)\n\n• 노스빌딩 B1F 나카스 쪽 입구 근처 — 문 달린 개인 수유실·아기 침대 2대·조유기·어린이 화장실 ← 나카스강에서 들어올 때 가장 가까움\n• 사우스빌딩 B1F 오파 「반다이남코 Cross Store」 안 — 커튼 개인실 2실·아기 침대 2대\n• 사우스빌딩 3F 「Alpen FUKUOKA」 안 — 커튼 개인실 2실·아기 침대 2대·조유기\n• 이스트빌딩 1F — 잠금 개인 수유실 1실\n• 비즈니스센터빌딩 3F — 잠금 개인 수유실 1실\n• 노스빌딩 2F 엘리베이터홀 근처 — 여자 화장실 안 커튼 수유 공간\n\n유모차 무료 대여: 센터워크 1F 종합 인포메이션 (10:00–20:30, 신분증 필요)' },
+          { time: '20:30–21:30', type: 'meal', title: '선택 · 스미게키조 무사시자 술 한잔', spot: 'musashiza', desc: '선택 일정 · 이동한 첫날 밤이라 아기와 부모님 상태가 좋을 때만\n아기 동반 입장·흡연 여부를 미리 확인하고, 어렵다면 아기와 부모님은 호텔로 먼저 복귀\n피곤하면 편의점에서 가볍게 사서 호텔에서 대체', map: 'https://www.google.com/maps/search/?api=1&query=Sumigekijo+Musashiza+Fukuoka' },
+          { time: '21:40', type: 'hotel', title: '호텔 복귀', spot: 'hotel', desc: '아기 목욕·수유 후 취침\n다음 날 오호리공원용 아기띠와 방한용품 준비' }
         ]
       },
       {
@@ -1023,24 +1042,24 @@
         route: '스미요시 신사 → 오호리공원 → 텐진 쇼핑 → 이나바쵸 잇케이',
         note: '아침에 숙소와 가까운 스미요시 신사를 먼저 참배하고 택시로 오호리공원에 이동합니다. 텐진 점심과 쇼핑 뒤 17:10 이나바쵸 잇케이에서 이른 저녁을 먹고 호텔로 돌아옵니다.',
         events: [
-          { time: '08:00–09:15', type: 'meal', title: '호텔 조식 · 외출 준비', desc: '천천히 식사 후 기저귀·물티슈·분유·방한 커버 확인' },
+          { time: '08:00–09:15', type: 'meal', title: '호텔 조식 · 외출 준비', spot: 'hotel', desc: '천천히 식사 후 기저귀·물티슈·분유·방한 커버 확인' },
           { time: '09:25–09:40', type: 'transit', title: '호텔 → 스미요시 신사', desc: '숙소에서 도보 약 10–15분\n유모차로 천천히 이동하고 비가 오면 짧은 택시 이용', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Sumiyoshi+Shrine+Fukuoka&travelmode=walking' },
-          { time: '09:40–10:10', type: 'sight', title: '스미요시 신사 오전 참배', desc: '筑前國一之宮 住吉神社 · 住吉3-1-51\n12월 31일 저녁 행사가 시작되기 전 오전에 짧게 참배\n경내가 붐비면 본전 중심으로 보고 바로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Sumiyoshi+Shrine+Fukuoka' },
+          { time: '09:40–10:10', type: 'sight', title: '스미요시 신사 오전 참배', spot: 'sumiyoshi', desc: '筑前國一之宮 住吉神社 · 住吉3-1-51\n12월 31일 저녁 행사가 시작되기 전 오전에 짧게 참배\n경내가 붐비면 본전 중심으로 보고 바로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Sumiyoshi+Shrine+Fukuoka' },
           { time: '10:10–10:30', type: 'transit', title: '스미요시 신사 → 오호리공원', desc: '5명 탑승 가능한 대형 택시 우선\n유모차와 부모님을 고려해 환승 없이 스타벅스 쪽으로 이동', map: 'https://www.google.com/maps/dir/?api=1&origin=Sumiyoshi+Shrine+Fukuoka&destination=Starbucks+Coffee+Fukuoka+Ohori+Park&travelmode=driving' },
-          { time: '10:30–11:50', type: 'sight', title: '오호리공원 & 스타벅스', desc: '호수 산책은 전 구간을 돌지 않고 스타벅스 주변 중심\n카페에서 부모님·아기 휴식 후 일본정원은 체력에 따라 선택\n비가 오면 산책은 빼고 스타벅스만 짧게 들른 뒤 텐진 지하상가로 일찍 이동', map: 'https://www.google.com/maps/search/?api=1&query=Starbucks+Coffee+Fukuoka+Ohori+Park' },
+          { time: '10:30–11:50', type: 'sight', title: '오호리공원 & 스타벅스', spot: 'ohori', desc: '호수 산책은 전 구간을 돌지 않고 스타벅스 주변 중심\n카페에서 부모님·아기 휴식 후 일본정원은 체력에 따라 선택\n비가 오면 산책은 빼고 스타벅스만 짧게 들른 뒤 텐진 지하상가로 일찍 이동', map: 'https://www.google.com/maps/search/?api=1&query=Starbucks+Coffee+Fukuoka+Ohori+Park' },
           { time: '12:00–12:20', type: 'transit', title: '오호리공원 → 텐진', desc: '택시 또는 지하철로 이동\n유모차와 부모님 컨디션을 보고 환승 없는 방법 선택' },
-          { time: '12:30–13:40', type: 'meal', title: '텐진 점심 · 현장 선택', desc: '1순위 효탄 노 카이텐 스시\n2순위 신신라멘 텐진 파르코점\n3순위 돈테키 부타야 식당 텐진점(연말 휴무 가능성 높음)\n＋ 쿄카라우나기 아카사카점 — 장어덮밥, 오호리공원에서 텐진 가는 길(아카사카역 도보 5분)\n🍼 효탄 근처 수유실: 후쿠오카 미쓰코시 B1F 베이비 휴게실(솔라리아 스테이지와 연결)\n연말 휴무 또는 30분 이상 대기 시 다음 후보로 이동', detail: '점심 후보\n\n① 효탄 노 카이텐 스시: 회전초밥, 가족이 메뉴를 고르기 쉬움\n② 신신라멘 텐진 파르코점: 이동이 편한 실내 대안\n③ 돈테키 부타야 식당 텐진점: 돼지고기 철판 정식, 일반 영업 11:00–15:00. 과거 12월 29일~1월 5일 휴무 기록이 있어 3순위로 둡니다.\n\n＋ 쿄카라우나기(京から鰻) 아카사카점: 장어덮밥(히쓰마부시 등)\n• 주소: 福岡市中央区舞鶴3-8-1 まいづる中央ビル (지하철 아카사카역 도보 5분)\n• 점심 11:00–14:00 (라스트오더 13:30) · 저녁 18:00–21:00\n• 전화 092-600-2223 · 점심 예산 1인 약 3,000엔\n• 오호리공원(12:00 출발)에서 텐진으로 가는 길이라 택시로 바로 이동하기 좋음 — 13:30 라스트오더 전에 도착하세요.\n• 11개월 아기에게 장어는 주지 말고 아기 간식을 따로 준비하세요.\n\n12월 31일은 단축 영업 가능성이 커 전날 확인이 필요합니다.' },
-          { time: '13:40–14:05', type: 'shop', title: '이와타야 본점 · 꼼데가르송', desc: '岩田屋本店 · 天神2-5-35 · 효탄(점심)에서 직선 약 180m\n플레이·포켓·월렛·향수 본관 1층 · 꼼데가르송 신관 3층 · 블랙·준야 와타나베 본관 3층 · 옴므 듀·셔츠 본관 5층 (미쓰코시이세탄 공식 안내)\n🍼 본관 6층 베이비 휴게소 — 점심 직후 수유하기 좋음 · 12월 31일 영업시간 미리 확인', map: 'https://www.google.com/maps/search/?api=1&query=Iwataya+Main+Store+Fukuoka' },
-          { time: '14:05–14:25', type: 'shop', title: '솔라리아 플라자 2층 · 뷰티앤유스', desc: 'BEAUTY&YOUTH UNITED ARROWS · 天神2-2-43 ソラリアプラザ 2F\n이와타야에서 직선 약 115m · 효탄(점심) 건물 솔라리아 스테이지와 연결 · 전화 050-8893-1893', map: 'https://www.google.com/maps/search/?api=1&query=BEAUTY%26YOUTH+UNITED+ARROWS+Solaria+Plaza+Fukuoka' },
-          { time: '14:25–14:50', type: 'shop', title: '텐진 쇼핑 · 몽벨', desc: '몽벨 후쿠오카텐진점 · 天神2-4-38 NTT-KF빌딩 1층 · 10:30–21:00\n뷰티앤유스에서 직선 약 130m\n🍼 수유는 이와타야 본관 6층(약 140m)\n💡 상세에 텐진 쇼핑 전체 동선과 수유실 정리', map: 'https://www.google.com/maps/search/?api=1&query=mont-bell+Fukuoka+Tenjin', detail: '텐진 쇼핑 동선 (구글 지도·텐진 지하상가 공식 지도 좌표 기준)\n\n① 13:40 이와타야 본점 · 꼼데가르송 — 효탄에서 약 180m · 🍼 본관 6층 베이비 휴게소\n② 14:05 솔라리아 플라자 2층 · 뷰티앤유스 — 약 115m\n③ 14:25 몽벨 — 약 130m\n④ 14:50 텐진 지하상가: 칼디(東11, 약 270m) → 이모야 킨지로(東11, 약 30m) → 링고(西4, 약 300m) → 산리오(東2, 약 130m) → 내추럴 키친(西1, 약 65m) · 🍼 남쪽 끝 12번가 수유실\n⑤ 15:40 파르코 — 약 160m · 빔즈 신관 1·2층 · 프릭스 스토어 신관 4층 · 🍼 본관 6층\n⑥ 16:25 원 후쿠오카 빌딩 3층 Bshop — 약 85m · 🍼 같은 3층 수유실\n⑦ 16:40 같은 건물 4층 칸노코히에서 휴식\n⑧ 17:05 이나바쵸 잇케이 — 약 110m\n\n• 케고신사는 오전 스미요시 신사와 겹쳐 뺐고, 미나 텐진은 4일차(1/2) 오후로 옮겼습니다. 남는 시간은 수유와 매장 구경에 씁니다.\n• 거리는 지도 좌표 사이의 직선거리입니다. 합계 직선 약 1.6km\n• 지하상가 상점 10:00–20:00, 원 후쿠오카 빌딩 상점 평일 11:00–20:00 (공식 안내 기준). 12월 31일 단축 영업 여부는 미리 확인\n\n텐진 쇼핑 중 수유실 정리 (각 공식 안내 기준)\n\n몽벨은 1층 단독 매장이라 수유실이 없습니다. 동선 순서대로 가까운 곳을 이용하세요.\n\n① 점심(효탄 · 솔라리아 스테이지 B2F) 근처\n• 후쿠오카 미쓰코시 지하 1층 「라시크/라라라룸」 베이비 휴게실 — 수유실·기저귀 교환 침대·조유용 정수 온수기\n• 미쓰코시는 리모델링 중이라 위치가 바뀌었을 수 있으니 안내데스크에서 확인\n\n② 케고신사·몽벨 근처 (가장 추천)\n• 이와타야 본점 본관 6층 「베이비 휴게소」 — 수유실·식사 공간·기저귀 교환·전자레인지·조유용 온수기·싱크대·기저귀 자판기\n• 이와타야 신관 7층 레스토랑가에도 수유실\n\n③ 신신라멘(PARCO)으로 점심을 먹을 때\n• 후쿠오카 PARCO 본관 6층 「베이비룸」 — 온수기 있음 (PARCO는 2027년 2월 말 영업 종료 예정, 여행 때는 영업 중)\n\n④ 텐진 남쪽(와타나베도리 쪽)으로 갈 때\n• 다이마루 후쿠오카텐진점 본관 7층 · 동관 엘가라 5층 수유실 — 분유·뜨거운 물은 없으니 직접 준비\n• 본관 7층에는 아이용 화장실도 있음\n\n⑤ 텐진 지하상가 (14:40 지하상가 시작할 때)\n• 남쪽 끝 12번가 화장실 옆 수유실 — 인터폰으로 열어줌 · 개인실 2개 · 기저귀 교환대 2개 · 조유용 온수기 (공식 사이트에 12번가로 안내)\n\n⑥ 미나 텐진\n• 공식 사이트에 수유실 안내가 없습니다. 바로 다음 파르코 본관 6층을 이용하세요.\n\n⑦ 원 후쿠오카 빌딩 (16:25 Bshop과 같은 3층)\n• 3층 수유실 · 1층 인포메이션 카운터에서 유모차 대여 (평일 11:00–19:30) — 공식 사이트 기준\n• 저녁(잇케이) 전에 마지막으로 수유하기 좋은 곳입니다.\n\n※ 이나바쵸 잇케이가 있는 텐진 비즈니스센터의 수유실은 확인하지 못했습니다.\n※ 12월 31일은 백화점이 단축 영업할 수 있어 오후 늦게보다 이른 시간에 이용하는 게 안전합니다.' },
-          { time: '14:50–15:40', type: 'shop', title: '텐진 지하상가', desc: '天神地下街 남쪽 → 북쪽으로 한 번에\n칼디(東11) → 이모야 킨지로(東11, 약 30m) → 링고(西4, 약 300m) → 산리오(東2, 약 130m) → 내추럴 키친(西1, 약 65m)\n🍼 수유실: 남쪽 끝 12번가(칼디 바로 남쪽) · 시작할 때 들르기 좋음\n몽벨에서 칼디까지 직선 약 270m · 북쪽 끝에서 파르코로(약 160m) · 💡 상세', map: 'https://www.google.com/maps/search/?api=1&query=Tenjin+Underground+Shopping+Center', detail: '텐진 지하상가 매장 위치 (공식 사이트·공식 지도 기준)\n\n• 칼디 커피 팜 — 東 11번가 011호\n• 이모야 킨지로 — 東 11번가 019호 · 고구마 과자\n• 링고(RINGO) 애플파이 — 西 4번가 229호\n• 산리오 — 東 2번가 304호\n• 내추럴 키친 앤드 — 西 1번가 339호 · 지하상가 북쪽 끝\n\n지하상가는 동(東)·서(西) 두 줄 통로이고, 번가 숫자가 작을수록 북쪽입니다(공식 지도 좌표로 확인).\n상점 영업 10:00–20:00 (12월 31일은 미리 확인).\n\n🍼 지하상가 수유실 (공식 사이트: 12번가)\n• 남쪽 끝 12번가 화장실 옆, 다목적 화장실 왼쪽 입구 · 지하철 텐진미나미역 쪽\n• 입구 인터폰을 누르면 경비원이 문을 열어줌 · 자동문이라 유모차째 입장\n• 잠기는 개인실 2개 · 기저귀 교환대 2개 · 조유용 온수기(약 80도) · 세면대 (2018년 텐진사이트 취재 기준)\n\n링고 애플파이는 칸노코히 휴식 때 먹거나 호텔로 가져가기 좋습니다.' },
-          { time: '15:40–16:25', type: 'shop', title: '파르코 · 빔즈 · 프릭스 스토어', desc: '福岡PARCO · BEAMS · FREAK’S STORE · 내추럴 키친에서 직선 약 160m\n빔즈 신관 1층(정장·드레스)·2층(데일리웨어) · 프릭스 스토어 신관 4층 (공식 매장 안내)\n본관 지하 1층이 텐진 지하상가와 직결 · 지하철 텐진역 서쪽 7번 출구와 직결\n🍼 본관 6층 베이비룸(온수기)에서 수유·기저귀 교체', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+PARCO' },
-          { time: '16:25–16:40', type: 'shop', title: '원 후쿠오카 빌딩 3층 · Bshop', desc: 'Bshop 天神ONE FUKUOKA BLDG店 · 天神1-11-1 3F · 파르코에서 직선 약 85m\n지하철 텐진역과 직결 · 건물 상점 평일 11:00–20:00\n🍼 같은 3층에 수유실 · 1층 안내카운터에서 유모차 대여 (공식 안내)', map: 'https://www.google.com/maps/search/?api=1&query=Bshop+ONE+FUKUOKA+BLDG' },
-          { time: '16:40–17:05', type: 'cafe', title: '원 후쿠오카 빌딩 4층 · 칸노코히', desc: '神乃珈琲 · 같은 건물 4층 · 평일 11:00–20:00(12/31은 목요일) · 주말·공휴일 10:00–20:00\n부모님·아기 휴식 · 17:10 저녁을 위해 음료 위주로 가볍게\n연말 영업시간은 전화 092-707-1677로 확인', map: 'https://www.google.com/maps/search/?api=1&query=KANNO+COFFEE+ONE+FUKUOKA+BLDG' },
+          { time: '12:30–13:40', type: 'meal', title: '텐진 점심 · 현장 선택', spot: 'solaria', desc: '1순위 효탄 노 카이텐 스시\n2순위 신신라멘 텐진 파르코점\n3순위 돈테키 부타야 식당 텐진점(연말 휴무 가능성 높음)\n＋ 쿄카라우나기 아카사카점 — 장어덮밥, 오호리공원에서 텐진 가는 길(아카사카역 도보 5분)\n🍼 효탄 근처 수유실: 후쿠오카 미쓰코시 B1F 베이비 휴게실(솔라리아 스테이지와 연결)\n연말 휴무 또는 30분 이상 대기 시 다음 후보로 이동', detail: '점심 후보\n\n① 효탄 노 카이텐 스시: 회전초밥, 가족이 메뉴를 고르기 쉬움\n② 신신라멘 텐진 파르코점: 이동이 편한 실내 대안\n③ 돈테키 부타야 식당 텐진점: 돼지고기 철판 정식, 일반 영업 11:00–15:00. 과거 12월 29일~1월 5일 휴무 기록이 있어 3순위로 둡니다.\n\n＋ 쿄카라우나기(京から鰻) 아카사카점: 장어덮밥(히쓰마부시 등)\n• 주소: 福岡市中央区舞鶴3-8-1 まいづる中央ビル (지하철 아카사카역 도보 5분)\n• 점심 11:00–14:00 (라스트오더 13:30) · 저녁 18:00–21:00\n• 전화 092-600-2223 · 점심 예산 1인 약 3,000엔\n• 오호리공원(12:00 출발)에서 텐진으로 가는 길이라 택시로 바로 이동하기 좋음 — 13:30 라스트오더 전에 도착하세요.\n• 11개월 아기에게 장어는 주지 말고 아기 간식을 따로 준비하세요.\n\n12월 31일은 단축 영업 가능성이 커 전날 확인이 필요합니다.' },
+          { time: '13:40–14:05', type: 'shop', title: '이와타야 본점 · 꼼데가르송', spot: 'iwataya', desc: '岩田屋本店 · 天神2-5-35 · 효탄(점심)에서 직선 약 180m\n플레이·포켓·월렛·향수 본관 1층 · 꼼데가르송 신관 3층 · 블랙·준야 와타나베 본관 3층 · 옴므 듀·셔츠 본관 5층 (미쓰코시이세탄 공식 안내)\n🍼 본관 6층 베이비 휴게소 — 점심 직후 수유하기 좋음 · 12월 31일 영업시간 미리 확인', map: 'https://www.google.com/maps/search/?api=1&query=Iwataya+Main+Store+Fukuoka' },
+          { time: '14:05–14:25', type: 'shop', title: '솔라리아 플라자 2층 · 뷰티앤유스', spot: 'by', desc: 'BEAUTY&YOUTH UNITED ARROWS · 天神2-2-43 ソラリアプラザ 2F\n이와타야에서 직선 약 115m · 효탄(점심) 건물 솔라리아 스테이지와 연결 · 전화 050-8893-1893', map: 'https://www.google.com/maps/search/?api=1&query=BEAUTY%26YOUTH+UNITED+ARROWS+Solaria+Plaza+Fukuoka' },
+          { time: '14:25–14:50', type: 'shop', title: '텐진 쇼핑 · 몽벨', spot: 'montbell', desc: '몽벨 후쿠오카텐진점 · 天神2-4-38 NTT-KF빌딩 1층 · 10:30–21:00\n뷰티앤유스에서 직선 약 130m\n🍼 수유는 이와타야 본관 6층(약 140m)\n💡 상세에 텐진 쇼핑 전체 동선과 수유실 정리', map: 'https://www.google.com/maps/search/?api=1&query=mont-bell+Fukuoka+Tenjin', detail: '텐진 쇼핑 동선 (구글 지도·텐진 지하상가 공식 지도 좌표 기준)\n\n① 13:40 이와타야 본점 · 꼼데가르송 — 효탄에서 약 180m · 🍼 본관 6층 베이비 휴게소\n② 14:05 솔라리아 플라자 2층 · 뷰티앤유스 — 약 115m\n③ 14:25 몽벨 — 약 130m\n④ 14:50 텐진 지하상가: 칼디(東11, 약 270m) → 이모야 킨지로(東11, 약 30m) → 링고(西4, 약 300m) → 산리오(東2, 약 130m) → 내추럴 키친(西1, 약 65m) · 🍼 남쪽 끝 12번가 수유실\n⑤ 15:40 파르코 — 약 160m · 빔즈 신관 1·2층 · 프릭스 스토어 신관 4층 · 🍼 본관 6층\n⑥ 16:25 원 후쿠오카 빌딩 3층 Bshop — 약 85m · 🍼 같은 3층 수유실\n⑦ 16:40 같은 건물 4층 칸노코히에서 휴식\n⑧ 17:05 이나바쵸 잇케이 — 약 110m\n\n• 케고신사는 오전 스미요시 신사와 겹쳐 뺐고, 미나 텐진은 4일차(1/2) 오후로 옮겼습니다. 남는 시간은 수유와 매장 구경에 씁니다.\n• 거리는 지도 좌표 사이의 직선거리입니다. 합계 직선 약 1.6km\n• 지하상가 상점 10:00–20:00, 원 후쿠오카 빌딩 상점 평일 11:00–20:00 (공식 안내 기준). 12월 31일 단축 영업 여부는 미리 확인\n\n텐진 쇼핑 중 수유실 정리 (각 공식 안내 기준)\n\n몽벨은 1층 단독 매장이라 수유실이 없습니다. 동선 순서대로 가까운 곳을 이용하세요.\n\n① 점심(효탄 · 솔라리아 스테이지 B2F) 근처\n• 후쿠오카 미쓰코시 지하 1층 「라시크/라라라룸」 베이비 휴게실 — 수유실·기저귀 교환 침대·조유용 정수 온수기\n• 미쓰코시는 리모델링 중이라 위치가 바뀌었을 수 있으니 안내데스크에서 확인\n\n② 케고신사·몽벨 근처 (가장 추천)\n• 이와타야 본점 본관 6층 「베이비 휴게소」 — 수유실·식사 공간·기저귀 교환·전자레인지·조유용 온수기·싱크대·기저귀 자판기\n• 이와타야 신관 7층 레스토랑가에도 수유실\n\n③ 신신라멘(PARCO)으로 점심을 먹을 때\n• 후쿠오카 PARCO 본관 6층 「베이비룸」 — 온수기 있음 (PARCO는 2027년 2월 말 영업 종료 예정, 여행 때는 영업 중)\n\n④ 텐진 남쪽(와타나베도리 쪽)으로 갈 때\n• 다이마루 후쿠오카텐진점 본관 7층 · 동관 엘가라 5층 수유실 — 분유·뜨거운 물은 없으니 직접 준비\n• 본관 7층에는 아이용 화장실도 있음\n\n⑤ 텐진 지하상가 (14:40 지하상가 시작할 때)\n• 남쪽 끝 12번가 화장실 옆 수유실 — 인터폰으로 열어줌 · 개인실 2개 · 기저귀 교환대 2개 · 조유용 온수기 (공식 사이트에 12번가로 안내)\n\n⑥ 미나 텐진\n• 공식 사이트에 수유실 안내가 없습니다. 바로 다음 파르코 본관 6층을 이용하세요.\n\n⑦ 원 후쿠오카 빌딩 (16:25 Bshop과 같은 3층)\n• 3층 수유실 · 1층 인포메이션 카운터에서 유모차 대여 (평일 11:00–19:30) — 공식 사이트 기준\n• 저녁(잇케이) 전에 마지막으로 수유하기 좋은 곳입니다.\n\n※ 이나바쵸 잇케이가 있는 텐진 비즈니스센터의 수유실은 확인하지 못했습니다.\n※ 12월 31일은 백화점이 단축 영업할 수 있어 오후 늦게보다 이른 시간에 이용하는 게 안전합니다.' },
+          { time: '14:50–15:40', type: 'shop', title: '텐진 지하상가', spot: 'tenchika', desc: '天神地下街 남쪽 → 북쪽으로 한 번에\n칼디(東11) → 이모야 킨지로(東11, 약 30m) → 링고(西4, 약 300m) → 산리오(東2, 약 130m) → 내추럴 키친(西1, 약 65m)\n🍼 수유실: 남쪽 끝 12번가(칼디 바로 남쪽) · 시작할 때 들르기 좋음\n몽벨에서 칼디까지 직선 약 270m · 북쪽 끝에서 파르코로(약 160m) · 💡 상세', map: 'https://www.google.com/maps/search/?api=1&query=Tenjin+Underground+Shopping+Center', detail: '텐진 지하상가 매장 위치 (공식 사이트·공식 지도 기준)\n\n• 칼디 커피 팜 — 東 11번가 011호\n• 이모야 킨지로 — 東 11번가 019호 · 고구마 과자\n• 링고(RINGO) 애플파이 — 西 4번가 229호\n• 산리오 — 東 2번가 304호\n• 내추럴 키친 앤드 — 西 1번가 339호 · 지하상가 북쪽 끝\n\n지하상가는 동(東)·서(西) 두 줄 통로이고, 번가 숫자가 작을수록 북쪽입니다(공식 지도 좌표로 확인).\n상점 영업 10:00–20:00 (12월 31일은 미리 확인).\n\n🍼 지하상가 수유실 (공식 사이트: 12번가)\n• 남쪽 끝 12번가 화장실 옆, 다목적 화장실 왼쪽 입구 · 지하철 텐진미나미역 쪽\n• 입구 인터폰을 누르면 경비원이 문을 열어줌 · 자동문이라 유모차째 입장\n• 잠기는 개인실 2개 · 기저귀 교환대 2개 · 조유용 온수기(약 80도) · 세면대 (2018년 텐진사이트 취재 기준)\n\n링고 애플파이는 칸노코히 휴식 때 먹거나 호텔로 가져가기 좋습니다.' },
+          { time: '15:40–16:25', type: 'shop', title: '파르코 · 빔즈 · 프릭스 스토어', spot: 'parco', desc: '福岡PARCO · BEAMS · FREAK’S STORE · 내추럴 키친에서 직선 약 160m\n빔즈 신관 1층(정장·드레스)·2층(데일리웨어) · 프릭스 스토어 신관 4층 (공식 매장 안내)\n본관 지하 1층이 텐진 지하상가와 직결 · 지하철 텐진역 서쪽 7번 출구와 직결\n🍼 본관 6층 베이비룸(온수기)에서 수유·기저귀 교체', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+PARCO' },
+          { time: '16:25–16:40', type: 'shop', title: '원 후쿠오카 빌딩 3층 · Bshop', spot: 'onebldg', desc: 'Bshop 天神ONE FUKUOKA BLDG店 · 天神1-11-1 3F · 파르코에서 직선 약 85m\n지하철 텐진역과 직결 · 건물 상점 평일 11:00–20:00\n🍼 같은 3층에 수유실 · 1층 안내카운터에서 유모차 대여 (공식 안내)', map: 'https://www.google.com/maps/search/?api=1&query=Bshop+ONE+FUKUOKA+BLDG' },
+          { time: '16:40–17:05', type: 'cafe', title: '원 후쿠오카 빌딩 4층 · 칸노코히', spot: 'onebldg', desc: '神乃珈琲 · 같은 건물 4층 · 평일 11:00–20:00(12/31은 목요일) · 주말·공휴일 10:00–20:00\n부모님·아기 휴식 · 17:10 저녁을 위해 음료 위주로 가볍게\n연말 영업시간은 전화 092-707-1677로 확인', map: 'https://www.google.com/maps/search/?api=1&query=KANNO+COFFEE+ONE+FUKUOKA+BLDG' },
           { time: '17:05–17:10', type: 'transit', title: '텐진 쇼핑 → 이나바쵸 잇케이', desc: '원 후쿠오카 빌딩 바로 옆 텐진 비즈니스센터 B2F로 이동(도보 2~3분)\n지하 연결 통로를 이용하면 추위와 비를 피하기 쉬움', map: 'https://www.google.com/maps/dir/?api=1&origin=mont-bell+Fukuoka+Tenjin&destination=Inabacho+Ikkei&travelmode=walking' },
-          { time: '17:10–18:30', type: 'meal', title: '이나바쵸 잇케이 · 이른 저녁', desc: '因幡町 一慶 · 天神1-10-20 天神ビジネスセンターB2F\n아부리 모츠나베·해산물·하카타 향토요리\n전화 092-791-3161 · 성인 4명과 아기 1명 테이블석 예약 확인\n대안: 야타로 우동(24시간 · 텐진미나미역 도보 3분 · 현금만) — 💡 상세', map: 'https://www.google.com/maps/search/?api=1&query=Inabacho+Ikkei+Fukuoka', detail: '이나바쵸 잇케이\n\n• 위치: 텐진 비즈니스센터 B2F, 텐진역 직결\n• 대표 메뉴: 아부리 모츠나베, 생선회, 채소말이 꼬치\n• 전석 금연, 유아 동반 가능\n• 공식 계정: @inabachou.ikkei\n• 전화: 092-791-3161\n• 12월 31일 특별 영업시간과 테이블석을 사전에 확인하세요.\n\n저녁 대안 · 야타로 우동(弥太郎うどん)\n• 잇케이가 휴무·만석이거나 가볍게 먹고 싶을 때\n• 주소: 福岡市中央区渡辺通5-1-18 (지하철 텐진미나미역 도보 약 3분)\n• 24시간 영업 · 현금만 · 우동·소바\n• 일요일 밤·공휴일은 쉬는 시간이 있어 정보가 엇갈림 — 12/31은 평일이지만 연말이라 미리 확인\n• 아기용 우동은 면을 잘게 잘라 국물 간을 확인하고 주세요.' },
-          { time: '18:30–18:50', type: 'hotel', title: '이나바쵸 잇케이 → 호텔 복귀', desc: '도보 또는 짧은 택시로 숙소 복귀\n아기 목욕·수유 후 연말 밤은 가족 휴식 우선', map: 'https://www.google.com/maps/dir/?api=1&origin=Inabacho+Ikkei&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=walking' },
-          { time: '19:00–20:00', type: 'meal', title: '숙소 근처 맥주 · 아시나가', desc: 'アシナガ · 春吉2-6-9 1階B号室 · 호텔에서 직선 약 100m\n타코야키와 생맥주가 인기인 작은 다치노미(서서 마시는) 이자카야 · 16:00부터 영업(구글 지도)\n아기를 재운 뒤 어른끼리 교대로 다녀오기 좋음 · 12월 31일 영업 여부와 마감 시간은 미리 확인', map: 'https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%B7%E3%83%8A%E3%82%AC+%E6%98%A5%E5%90%892-6-9' }
+          { time: '17:10–18:30', type: 'meal', title: '이나바쵸 잇케이 · 이른 저녁', spot: 'ikkei', desc: '因幡町 一慶 · 天神1-10-20 天神ビジネスセンターB2F\n아부리 모츠나베·해산물·하카타 향토요리\n전화 092-791-3161 · 성인 4명과 아기 1명 테이블석 예약 확인\n대안: 야타로 우동(24시간 · 텐진미나미역 도보 3분 · 현금만) — 💡 상세', map: 'https://www.google.com/maps/search/?api=1&query=Inabacho+Ikkei+Fukuoka', detail: '이나바쵸 잇케이\n\n• 위치: 텐진 비즈니스센터 B2F, 텐진역 직결\n• 대표 메뉴: 아부리 모츠나베, 생선회, 채소말이 꼬치\n• 전석 금연, 유아 동반 가능\n• 공식 계정: @inabachou.ikkei\n• 전화: 092-791-3161\n• 12월 31일 특별 영업시간과 테이블석을 사전에 확인하세요.\n\n저녁 대안 · 야타로 우동(弥太郎うどん)\n• 잇케이가 휴무·만석이거나 가볍게 먹고 싶을 때\n• 주소: 福岡市中央区渡辺通5-1-18 (지하철 텐진미나미역 도보 약 3분)\n• 24시간 영업 · 현금만 · 우동·소바\n• 일요일 밤·공휴일은 쉬는 시간이 있어 정보가 엇갈림 — 12/31은 평일이지만 연말이라 미리 확인\n• 아기용 우동은 면을 잘게 잘라 국물 간을 확인하고 주세요.' },
+          { time: '18:30–18:50', type: 'hotel', title: '이나바쵸 잇케이 → 호텔 복귀', spot: 'hotel', desc: '도보 또는 짧은 택시로 숙소 복귀\n아기 목욕·수유 후 연말 밤은 가족 휴식 우선', map: 'https://www.google.com/maps/dir/?api=1&origin=Inabacho+Ikkei&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=walking' },
+          { time: '19:00–20:00', type: 'meal', title: '숙소 근처 맥주 · 아시나가', spot: 'ashinaga', desc: 'アシナガ · 春吉2-6-9 1階B号室 · 호텔에서 직선 약 100m\n타코야키와 생맥주가 인기인 작은 다치노미(서서 마시는) 이자카야 · 16:00부터 영업(구글 지도)\n아기를 재운 뒤 어른끼리 교대로 다녀오기 좋음 · 12월 31일 영업 여부와 마감 시간은 미리 확인', map: 'https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%B7%E3%83%8A%E3%82%AC+%E6%98%A5%E5%90%892-6-9' }
         ]
       },
       {
@@ -1050,19 +1069,19 @@
         route: '호텔 → 라라포트 → 호텔 휴식 → 오오이시 → 타케토라',
         note: '유후인 대신 쉬어 가는 날입니다. 텐진 백화점·지하상가는 1월 1일에 쉬는 곳이 많아(작년 기준), 문을 여는 라라포트에서 오전에 쇼핑·점심·카페를 마치고 오후는 호텔에서 아기 낮잠과 가족 휴식을 합니다. 2027년 1월 1일 영업시간은 12월 공지를 다시 확인하세요.',
         events: [
-          { time: '08:00–09:30', type: 'meal', title: '호텔 조식 · 느긋한 설날 아침', desc: '알람 없이 천천히 · 1월 1일 조식 시간은 체크인 때 확인\n아기 낮잠 리듬에 맞춰 출발 시간을 30분 정도 조정해도 괜찮음' },
+          { time: '08:00–09:30', type: 'meal', title: '호텔 조식 · 느긋한 설날 아침', spot: 'hotel', desc: '알람 없이 천천히 · 1월 1일 조식 시간은 체크인 때 확인\n아기 낮잠 리듬에 맞춰 출발 시간을 30분 정도 조정해도 괜찮음' },
           { time: '10:00–10:30', type: 'transit', title: '호텔 → 라라포트', desc: '가족 5명·유모차라 대형 택시 또는 택시 2대\n설날 아침은 택시가 적을 수 있어 GO 앱으로 미리 호출', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Mitsui+Shopping+Park+LaLaport+Fukuoka&travelmode=driving' },
-          { time: '10:30–11:30', type: 'shop', title: "라라포트 · 아카짱혼포 → MARKEY'S → BREEZE", desc: '1월 1일부터 새해 세일 시작(작년 기준) · 오픈 직후가 덜 붐빔\n쇼핑 목록을 미리 정해 3층에서 필요 품목부터 빠르게 구매\n🍼 3층 수유실: 몰동 서쪽 엘리베이터 옆 화장실 근처', map: 'https://www.google.com/maps/search/?api=1&query=Akachan+Honpo+LaLaport+Fukuoka', detail: '라라포트 수유실(베이비 휴게실) · 공식 안내\n\n모든 베이비 휴게실에 기저귀 교환대·아이 옷 갈아입히는 대·수유실·젖병 세척 싱크·조유용 온수기가 있습니다.\n\n• 1층: 몰동 종합안내소 옆 화장실 근처\n• 2층: 몰동 북쪽 엘리베이터 안쪽 화장실 근처 (쿠라시키 커피와 같은 층)\n• 3층: 몰동 서쪽 엘리베이터 옆 화장실 근처 (아카짱혼포·MARKEY\'S·BREEZE와 같은 층)\n\n기저귀 교환실만 있는 곳(7곳): 1층 몰동 중앙 서쪽·오벌동 버스터미널 옆 / 2층 몰동 동쪽 엘리베이터 옆·중앙 서쪽 / 3층 몰동 중앙 동쪽·남쪽 엘리베이터 옆 / 4층 몰동 북쪽 엘리베이터 옆' },
-          { time: '11:30–12:30', type: 'meal', title: '라라포트 점심', desc: '점심 피크 전 11:30에 먼저 먹기\n식당가 대기가 길면 바로 푸드코트나 포장 메뉴로 전환' },
-          { time: '12:30–13:15', type: 'cafe', title: '라라포트 2층 · 쿠라시키 커피점', desc: '사이폰 커피와 디저트로 부모님·아기 휴식\n전석 금연 · 키즈체어 이용 가능\n1월 1일 특별 영업시간은 전날 확인', map: 'https://www.google.com/maps/search/?api=1&query=Kurashiki+Coffee+LaLaport+Fukuoka' },
-          { time: '13:15–13:30', type: 'view', title: '실물대 건담 짧게 관람', desc: '쇼핑과 카페를 마친 뒤 외부 건담 조형물에서 가족 사진\n날씨가 춥거나 비가 오면 바로 호텔로 이동해 낮잠', map: 'https://www.google.com/maps/search/?api=1&query=RX-93ff+Nu+Gundam+LaLaport+Fukuoka' },
+          { time: '10:30–11:30', type: 'shop', title: "라라포트 · 아카짱혼포 → MARKEY'S → BREEZE", spot: 'lalaport', desc: '1월 1일부터 새해 세일 시작(작년 기준) · 오픈 직후가 덜 붐빔\n쇼핑 목록을 미리 정해 3층에서 필요 품목부터 빠르게 구매\n🍼 3층 수유실: 몰동 서쪽 엘리베이터 옆 화장실 근처', map: 'https://www.google.com/maps/search/?api=1&query=Akachan+Honpo+LaLaport+Fukuoka', detail: '라라포트 수유실(베이비 휴게실) · 공식 안내\n\n모든 베이비 휴게실에 기저귀 교환대·아이 옷 갈아입히는 대·수유실·젖병 세척 싱크·조유용 온수기가 있습니다.\n\n• 1층: 몰동 종합안내소 옆 화장실 근처\n• 2층: 몰동 북쪽 엘리베이터 안쪽 화장실 근처 (쿠라시키 커피와 같은 층)\n• 3층: 몰동 서쪽 엘리베이터 옆 화장실 근처 (아카짱혼포·MARKEY\'S·BREEZE와 같은 층)\n\n기저귀 교환실만 있는 곳(7곳): 1층 몰동 중앙 서쪽·오벌동 버스터미널 옆 / 2층 몰동 동쪽 엘리베이터 옆·중앙 서쪽 / 3층 몰동 중앙 동쪽·남쪽 엘리베이터 옆 / 4층 몰동 북쪽 엘리베이터 옆' },
+          { time: '11:30–12:30', type: 'meal', title: '라라포트 점심', spot: 'lalaport', desc: '점심 피크 전 11:30에 먼저 먹기\n식당가 대기가 길면 바로 푸드코트나 포장 메뉴로 전환' },
+          { time: '12:30–13:15', type: 'cafe', title: '라라포트 2층 · 쿠라시키 커피점', spot: 'lalaport', desc: '사이폰 커피와 디저트로 부모님·아기 휴식\n전석 금연 · 키즈체어 이용 가능\n1월 1일 특별 영업시간은 전날 확인', map: 'https://www.google.com/maps/search/?api=1&query=Kurashiki+Coffee+LaLaport+Fukuoka' },
+          { time: '13:15–13:30', type: 'view', title: '실물대 건담 짧게 관람', spot: 'lalaport', desc: '쇼핑과 카페를 마친 뒤 외부 건담 조형물에서 가족 사진\n날씨가 춥거나 비가 오면 바로 호텔로 이동해 낮잠', map: 'https://www.google.com/maps/search/?api=1&query=RX-93ff+Nu+Gundam+LaLaport+Fukuoka' },
           { time: '13:30–14:00', type: 'transit', title: '라라포트 → 호텔', desc: '쇼핑 짐과 유모차를 고려해 택시 이동\n객실에 짐을 두고 아기 수유·기저귀 교체', map: 'https://www.google.com/maps/dir/?api=1&origin=Mitsui+Shopping+Park+LaLaport+Fukuoka&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' },
-          { time: '14:00–17:30', type: 'rest', title: '호텔 휴식 · 아기 낮잠', desc: '쇼핑 짐 정리 · 아기 낮잠과 목욕 · 어른도 쉬기\n근처 산책이 필요하면 호텔 주변만 짧게' },
+          { time: '14:00–17:30', type: 'rest', title: '호텔 휴식 · 아기 낮잠', spot: 'hotel', desc: '쇼핑 짐 정리 · 아기 낮잠과 목욕 · 어른도 쉬기\n근처 산책이 필요하면 호텔 주변만 짧게' },
           { time: '18:00–18:30', type: 'transit', title: '호텔 → 오오이시 스미요시점', desc: '택시로 짧게 이동 · 설날 저녁은 택시가 적을 수 있어 GO 앱으로 미리 호출', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Motsunabe+Oishi+Sumiyoshi&travelmode=driving' },
-          { time: '18:30–20:00', type: 'meal', title: '오오이시 스미요시점 · 저녁 후보', desc: '牛もつ鍋 おおいし 住吉店 · 모츠나베\n〒812-0018 福岡市博多区住吉4丁目8-21 · 전화 092-476-3014\n1월 1일 영업 여부를 전화로 확인하고 좌석 예약 필수\n휴무라면 하카타역에서 바로 해결: 아뮤플라자 시티다이닝 쿠텐·하카타 데이토스 식당가 또는 역 도시락 포장', detail: '1월 1일 저녁 대안\n\n오오이시가 휴무이거나 대기가 길면 하카타역을 벗어나지 않고 해결합니다.\n\n① 아뮤플라자 하카타 9·10층 시티다이닝 쿠텐 / 지하 하카타 1번가\n② 하카타 데이토스 식당가\n③ 역 도시락·백화점 식품관에서 포장해 호텔에서 식사\n\n설날 영업시간은 전날 확인하세요. 동네 식당은 1월 1일에 대부분 쉬므로 호텔 주변을 찾아다니지 않는 편이 좋습니다.', map: 'https://www.google.com/maps/search/?api=1&query=Motsunabe+Oishi+Sumiyoshi+4-8-21' },
-          { time: '18:30–20:00', type: 'meal', title: '저녁 후보 · 스탠드 마리오 (숙소 옆)', desc: '春吉立呑 STAND MARIO · 立呑イタリアン · 春吉3-16-17 エステートモア天神アトリエ 101\n호텔에서 직선 약 30m · 매일 17:00–다음 날 02:00 (구글 지도) · 전화 092-406-7450\n서서 먹는 이탈리안 선술집 · 센베로(술 3잔 1,000엔) · 한국어·영어 메뉴 있음\n결제는 현금 또는 PayPay만 · 1월 1일 영업 여부는 전화로 확인', detail: '오오이시 대신 고를 수 있는 숙소 옆 저녁 후보\n\n좋은 점\n· 호텔에서 걸어서 1분 이내라 1월 1일 택시 잡을 걱정이 없습니다.\n· 아기가 피곤하면 한 명씩 교대로 호텔에 다녀오기 쉽습니다.\n· 한국어 메뉴가 있어 주문이 편합니다.\n\n미리 알아둘 점\n· 서서 먹는 가게(立呑)라 부모님께는 오래 머물기 불편할 수 있습니다. 가게 앞에 벤치가 하나 있습니다.\n· 유모차 반입·아기 동반·흡연 여부는 확인하지 못했습니다. 전화나 인스타그램(@stand_mario)으로 물어보세요.\n· 카드는 안 되고 현금 또는 PayPay만 됩니다.\n· 영업시간은 구글 지도 기준이며 1월 1일 특별 영업은 확인되지 않았습니다.', map: 'https://maps.app.goo.gl/QBgTyKtshPawuxQy5' },
-          { time: '20:00–20:20', type: 'hotel', title: '오오이시 → 호텔 복귀', desc: '택시로 짧게 이동해 아기 목욕·수유 후 휴식\n다음 날 쇼핑용 접이식 가방 준비', map: 'https://www.google.com/maps/dir/?api=1&origin=Motsunabe+Oishi+Sumiyoshi&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' },
-          { time: '20:30–21:30', type: 'meal', title: '숙소 근처 맥주 · 히토쿠치 교자 타케토라', desc: '博多一口餃子 たけとら · 春吉3-26-27 · 호텔 바로 옆(직선 약 25m)\n한입 교자와 생맥주 · 마파두부도 인기 · 매일 17:00–다음 날 03:00 (구글 지도)\n1월 1일은 영업시간이 달라질 수 있어 전화 092-707-2955로 미리 확인\n리뷰에 흡연 언급이 많아 아기는 데려가지 말고 어른끼리 교대로 다녀오기', map: 'https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E4%B8%80%E5%8F%A3%E9%A4%83%E5%AD%90+%E3%81%9F%E3%81%91%E3%81%A8%E3%82%89+%E6%98%A5%E5%90%893-26-27' }
+          { time: '18:30–20:00', type: 'meal', title: '오오이시 스미요시점 · 저녁 후보', spot: 'oishi', desc: '牛もつ鍋 おおいし 住吉店 · 모츠나베\n〒812-0018 福岡市博多区住吉4丁目8-21 · 전화 092-476-3014\n1월 1일 영업 여부를 전화로 확인하고 좌석 예약 필수\n휴무라면 하카타역에서 바로 해결: 아뮤플라자 시티다이닝 쿠텐·하카타 데이토스 식당가 또는 역 도시락 포장', detail: '1월 1일 저녁 대안\n\n오오이시가 휴무이거나 대기가 길면 하카타역을 벗어나지 않고 해결합니다.\n\n① 아뮤플라자 하카타 9·10층 시티다이닝 쿠텐 / 지하 하카타 1번가\n② 하카타 데이토스 식당가\n③ 역 도시락·백화점 식품관에서 포장해 호텔에서 식사\n\n설날 영업시간은 전날 확인하세요. 동네 식당은 1월 1일에 대부분 쉬므로 호텔 주변을 찾아다니지 않는 편이 좋습니다.', map: 'https://www.google.com/maps/search/?api=1&query=Motsunabe+Oishi+Sumiyoshi+4-8-21' },
+          { time: '18:30–20:00', type: 'meal', title: '저녁 후보 · 스탠드 마리오 (숙소 옆)', spot: 'mario', spotAlt: true, desc: '春吉立呑 STAND MARIO · 立呑イタリアン · 春吉3-16-17 エステートモア天神アトリエ 101\n호텔에서 직선 약 30m · 매일 17:00–다음 날 02:00 (구글 지도) · 전화 092-406-7450\n서서 먹는 이탈리안 선술집 · 센베로(술 3잔 1,000엔) · 한국어·영어 메뉴 있음\n결제는 현금 또는 PayPay만 · 1월 1일 영업 여부는 전화로 확인', detail: '오오이시 대신 고를 수 있는 숙소 옆 저녁 후보\n\n좋은 점\n· 호텔에서 걸어서 1분 이내라 1월 1일 택시 잡을 걱정이 없습니다.\n· 아기가 피곤하면 한 명씩 교대로 호텔에 다녀오기 쉽습니다.\n· 한국어 메뉴가 있어 주문이 편합니다.\n\n미리 알아둘 점\n· 서서 먹는 가게(立呑)라 부모님께는 오래 머물기 불편할 수 있습니다. 가게 앞에 벤치가 하나 있습니다.\n· 유모차 반입·아기 동반·흡연 여부는 확인하지 못했습니다. 전화나 인스타그램(@stand_mario)으로 물어보세요.\n· 카드는 안 되고 현금 또는 PayPay만 됩니다.\n· 영업시간은 구글 지도 기준이며 1월 1일 특별 영업은 확인되지 않았습니다.', map: 'https://maps.app.goo.gl/QBgTyKtshPawuxQy5' },
+          { time: '20:00–20:20', type: 'hotel', title: '오오이시 → 호텔 복귀', spot: 'hotel', desc: '택시로 짧게 이동해 아기 목욕·수유 후 휴식\n다음 날 쇼핑용 접이식 가방 준비', map: 'https://www.google.com/maps/dir/?api=1&origin=Motsunabe+Oishi+Sumiyoshi&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' },
+          { time: '20:30–21:30', type: 'meal', title: '숙소 근처 맥주 · 히토쿠치 교자 타케토라', spot: 'taketora', desc: '博多一口餃子 たけとら · 春吉3-26-27 · 호텔 바로 옆(직선 약 25m)\n한입 교자와 생맥주 · 마파두부도 인기 · 매일 17:00–다음 날 03:00 (구글 지도)\n1월 1일은 영업시간이 달라질 수 있어 전화 092-707-2955로 미리 확인\n리뷰에 흡연 언급이 많아 아기는 데려가지 말고 어른끼리 교대로 다녀오기', map: 'https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E4%B8%80%E5%8F%A3%E9%A4%83%E5%AD%90+%E3%81%9F%E3%81%91%E3%81%A8%E3%82%89+%E6%98%A5%E5%90%893-26-27' }
         ]
       },
       {
@@ -1072,21 +1091,21 @@
         route: '호빵맨 박물관·아시아 미술관 → 호텔 휴식 → 미나 텐진(선택) → 사시스 텐진점 → 돈키호테 텐진본점',
         note: '오전에는 하카타 리버레인 한 건물 안에서 호빵맨 어린이 박물관(5·6층)과 후쿠오카 아시아 미술관(7·8층)을 보고, 점심 뒤 호텔에서 아기 낮잠과 휴식을 하고, 체력이 남으면 미나 텐진(유니클로·로프트)에 들른 뒤 사시스 텐진점 → 돈키호테 텐진본점으로 마무리합니다. 라라포트는 3일차(1/1)로 옮겼습니다. 두 곳 모두 연말연시 휴관 후 1월 2일부터 여는 일정이라 이날만 가능합니다.',
         events: [
-          { time: '08:00–09:15', type: 'meal', title: '호텔 조식', desc: '호빵맨 박물관 개장(10:00)에 맞춰 조금 일찍 식사\n아기 여벌옷·간식·기저귀와 쇼핑 가방 준비' },
+          { time: '08:00–09:15', type: 'meal', title: '호텔 조식', spot: 'hotel', desc: '호빵맨 박물관 개장(10:00)에 맞춰 조금 일찍 식사\n아기 여벌옷·간식·기저귀와 쇼핑 가방 준비' },
           { time: '09:40–09:55', type: 'transit', title: '호텔 → 하카타 리버레인', desc: '지하철 나카스카와바타역과 연결된 건물 · 짧은 택시 이동\n유모차로 5·6층 호빵맨 박물관 입구까지 엘리베이터 이용', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Hakata+Riverain&travelmode=driving' },
-          { time: '10:00–11:30', type: 'sight', title: '후쿠오카 호빵맨 어린이 박물관', desc: '福岡アンパンマンこどもミュージアム · 하카타 리버레인 5·6층\n개장 직후 입장해 붐비기 전에 놀기 · 10:00–17:00(마지막 입장 16:00)\n12/31·1/1 휴관 → 1월 2일 영업과 입장권(예매 여부)·요금은 공식 사이트에서 확인', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Anpanman+Children%27s+Museum+in+Mall', detail: '후쿠오카 호빵맨 어린이 박물관 in 몰\n\n• 위치: 하카타 리버레인 몰 5·6층 (지하철 나카스카와바타역 연결)\n• 운영: 10:00–17:00, 마지막 입장 16:00 (계절에 따라 변동)\n• 휴관: 12월 31일·1월 1일, 그 밖에 정비 휴업 있음\n• 1월 2일은 새해 연휴라 붐빌 수 있어 개장 시간에 맞춰 도착\n• 요금·예매 여부·관내 수유실 위치는 방문 전 공식 사이트와 현장 안내에서 확인\n• 1층 아래 몰에서 호빵맨 빵·굿즈도 살 수 있음' },
-          { time: '11:30–12:10', type: 'sight', title: '후쿠오카 아시아 미술관', desc: '福岡アジア美術館 · 같은 리버레인 건물 7·8층\n아시아 현대미술 상설전 위주로 짧게 관람 · 9:30–18:00(토요일 20:00까지)\n12/26~1/1 연말연시 휴관 → 1월 2일 개관 여부 확인', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Asian+Art+Museum' },
+          { time: '10:00–11:30', type: 'sight', title: '후쿠오카 호빵맨 어린이 박물관', spot: 'riverain', desc: '福岡アンパンマンこどもミュージアム · 하카타 리버레인 5·6층\n개장 직후 입장해 붐비기 전에 놀기 · 10:00–17:00(마지막 입장 16:00)\n12/31·1/1 휴관 → 1월 2일 영업과 입장권(예매 여부)·요금은 공식 사이트에서 확인', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Anpanman+Children%27s+Museum+in+Mall', detail: '후쿠오카 호빵맨 어린이 박물관 in 몰\n\n• 위치: 하카타 리버레인 몰 5·6층 (지하철 나카스카와바타역 연결)\n• 운영: 10:00–17:00, 마지막 입장 16:00 (계절에 따라 변동)\n• 휴관: 12월 31일·1월 1일, 그 밖에 정비 휴업 있음\n• 1월 2일은 새해 연휴라 붐빌 수 있어 개장 시간에 맞춰 도착\n• 요금·예매 여부·관내 수유실 위치는 방문 전 공식 사이트와 현장 안내에서 확인\n• 1층 아래 몰에서 호빵맨 빵·굿즈도 살 수 있음' },
+          { time: '11:30–12:10', type: 'sight', title: '후쿠오카 아시아 미술관', spot: 'asianart', desc: '福岡アジア美術館 · 같은 리버레인 건물 7·8층\n아시아 현대미술 상설전 위주로 짧게 관람 · 9:30–18:00(토요일 20:00까지)\n12/26~1/1 연말연시 휴관 → 1월 2일 개관 여부 확인', map: 'https://www.google.com/maps/search/?api=1&query=Fukuoka+Asian+Art+Museum' },
           { time: '12:10–13:10', type: 'meal', title: '점심 · 현장 선택', desc: '하카타 리버레인 몰·나카스카와바타역 주변에서 현장 선택\n1월 2일은 첫 세일로 텐진·하카타 식당가가 붐빔 · 대기 30분이 넘으면 포장 후 호텔' },
           { time: '13:10–13:30', type: 'transit', title: '리버레인 → 호텔', desc: '짧은 택시 이동 · 짐을 두고 아기 낮잠', map: 'https://www.google.com/maps/dir/?api=1&origin=Hakata+Riverain&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' },
-          { time: '13:30–15:15', type: 'rest', title: '호텔 휴식 · 낮잠', desc: '오전 박물관 뒤 아기 낮잠과 휴식\n체력이 남으면 미나 텐진, 아니면 계속 쉬다가 16:45에 사시스로 출발' },
+          { time: '13:30–15:15', type: 'rest', title: '호텔 휴식 · 낮잠', spot: 'hotel', desc: '오전 박물관 뒤 아기 낮잠과 휴식\n체력이 남으면 미나 텐진, 아니면 계속 쉬다가 16:45에 사시스로 출발' },
           { time: '15:15–15:30', type: 'transit', title: '호텔 → 미나 텐진', desc: '택시로 짧게 이동 · 1월 2일 첫 세일로 텐진이 매우 붐빔', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Mina+Tenjin+Fukuoka&travelmode=driving' },
-          { time: '15:30–16:45', type: 'shop', title: '미나 텐진 · 유니클로 · 로프트 (선택)', desc: 'ミーナ天神 · 유니클로 1층(여성)·2층(남성·키즈·베이비) · 로프트 4층 (공식 층별 안내)\n텐진 로프트는 작년 1월 2일 10:00부터 첫 세일(공식 X) · 유니클로 1월 2일 영업은 미리 확인\n🍼 공식 수유실 안내 없음 → 호텔에서 수유하고 출발', map: 'https://www.google.com/maps/search/?api=1&query=Mina+Tenjin+Fukuoka' },
+          { time: '15:30–16:45', type: 'shop', title: '미나 텐진 · 유니클로 · 로프트 (선택)', spot: 'mina', desc: 'ミーナ天神 · 유니클로 1층(여성)·2층(남성·키즈·베이비) · 로프트 4층 (공식 층별 안내)\n텐진 로프트는 작년 1월 2일 10:00부터 첫 세일(공식 X) · 유니클로 1월 2일 영업은 미리 확인\n🍼 공식 수유실 안내 없음 → 호텔에서 수유하고 출발', map: 'https://www.google.com/maps/search/?api=1&query=Mina+Tenjin+Fukuoka' },
           { time: '16:45–17:10', type: 'transit', title: '미나 텐진 → 사시스 텐진점', desc: '목적지는 이마이즈미 1-13-21의 기존 텐진점 · 택시 이용\n미나 텐진을 건너뛰면 호텔에서 바로 출발', map: 'https://www.google.com/maps/dir/?api=1&origin=Mina+Tenjin+Fukuoka&destination=Sushi+Sakaba+Sashisu+Tenjin&travelmode=driving' },
           { time: '17:10–17:30', type: 'rest', title: '사시스 텐진점 대기', desc: '예약 불가 매장이라 17:30 입장 목표\n저녁 바깥 대기라 아기 방한 커버·담요·핫팩 준비, 부모님과 아기는 근처 실내에서 기다리기\n유모차 반입과 테이블석 가능 여부 확인' },
-          { time: '17:30–19:00', type: 'meal', title: '스시사카바 사시스 텐진점', desc: '이마이즈미 1-13-21 · 유아 동반·테이블석 가능 · 전석 금연\n전화 092-718-7605 · 예약 불가\n대기가 길거나 유모차 반입이 어렵다면 야키니쿠 바쿠로 하카타점으로 변경', map: 'https://www.google.com/maps/search/?api=1&query=Sushi+Sakaba+Sashisu+Tenjin+Imaizumi', detail: '추천 메뉴 7가지\n\n1) 참치 뱃살 감말이(とろ鉄火巻) — 참치 뱃살이 길게 나온 시그니처\n2) 새우 육회(エビ7) — 새우 7마리와 달걀노른자\n3) 성게알 소고기 초밥(うにく) — 성게알과 구운 소고기\n4) 우나카츠산도(うなカツサンド) — 튀긴 장어와 샤리·김 조합\n5) 혼마구로 3종(本マグロ三昧) — 살코기·중뱃살·뱃살 모둠\n6) 연어 3종(サーモン三昧) — 생연어·불향 연어·마요 연어\n7) 와규 구이 초밥(和牛炙り握り) — 살짝 구운 소고기 초밥\n\n성인 4명은 감말이와 새우 육회를 먼저 주문하고, 참치·연어 3종을 나눠 먹은 뒤 나머지를 추가하세요. 11개월 아기에게 생선회나 덜 익힌 고기는 주지 마세요.\n\n전화: 092-718-7605\n일반 안내: 17:00–23:00, 수요일 휴무. 1월 2일 특별 영업과 유모차 반입은 방문 전 확인하세요.' },
+          { time: '17:30–19:00', type: 'meal', title: '스시사카바 사시스 텐진점', spot: 'sashisu', desc: '이마이즈미 1-13-21 · 유아 동반·테이블석 가능 · 전석 금연\n전화 092-718-7605 · 예약 불가\n대기가 길거나 유모차 반입이 어렵다면 야키니쿠 바쿠로 하카타점으로 변경', map: 'https://www.google.com/maps/search/?api=1&query=Sushi+Sakaba+Sashisu+Tenjin+Imaizumi', detail: '추천 메뉴 7가지\n\n1) 참치 뱃살 감말이(とろ鉄火巻) — 참치 뱃살이 길게 나온 시그니처\n2) 새우 육회(エビ7) — 새우 7마리와 달걀노른자\n3) 성게알 소고기 초밥(うにく) — 성게알과 구운 소고기\n4) 우나카츠산도(うなカツサンド) — 튀긴 장어와 샤리·김 조합\n5) 혼마구로 3종(本マグロ三昧) — 살코기·중뱃살·뱃살 모둠\n6) 연어 3종(サーモン三昧) — 생연어·불향 연어·마요 연어\n7) 와규 구이 초밥(和牛炙り握り) — 살짝 구운 소고기 초밥\n\n성인 4명은 감말이와 새우 육회를 먼저 주문하고, 참치·연어 3종을 나눠 먹은 뒤 나머지를 추가하세요. 11개월 아기에게 생선회나 덜 익힌 고기는 주지 마세요.\n\n전화: 092-718-7605\n일반 안내: 17:00–23:00, 수요일 휴무. 1월 2일 특별 영업과 유모차 반입은 방문 전 확인하세요.' },
           { time: '19:00–19:05', type: 'transit', title: '사시스 → 돈키호테 텐진본점', desc: '같은 이마이즈미 1초메 안 · 도보 약 3분(약 200m)\n아기와 부모님이 피곤하면 먼저 호텔로 보내고 부부만 쇼핑', map: 'https://www.google.com/maps/dir/?api=1&origin=Sushi+Sakaba+Sashisu+Tenjin+Imaizumi&destination=Don+Quijote+Tenjin+Honten&travelmode=walking' },
-          { time: '19:05–20:00', type: 'shop', title: '돈키호테 텐진본점 · 마지막 쇼핑', desc: 'ドン・キホーテ 天神本店 · 今泉1丁目 · 사시스에서 도보 3분\n기념품·과자·약·아기용품 마무리 쇼핑 · 면세는 여권 필수\n위탁수하물 성인 1인 15kg이라 무거운 음료·큰 상자는 조금만\n너무 붐비면 170m 옆 텐진니시도리점(08:00–05:00)으로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Tenjin+Honten+Fukuoka', detail: '돈키호테 텐진본점 · 마지막 날 쇼핑\n\n• 위치: 사시스 텐진점과 같은 이마이즈미 1초메, 도보 약 3분\n• 대안: 텐진니시도리점 (大名1-15-41, 본점에서 170m, 08:00–다음 날 05:00)\n• 면세: 여권 원본 필요, 같은 날 합계 5,000엔(세전) 이상부터\n• 무게: 성인 1인 위탁수하물 15kg — 다음 날 체크인 전 무게 확인\n• 시간: 1/3 08:30 체크아웃이라 20:00 전후로 마무리하세요.' },
-          { time: '20:00–20:20', type: 'hotel', title: '돈키호테 → 호텔 복귀 · 짐 정리', desc: '쇼핑 짐이 많으면 택시로 이동\n다음 날 귀국용 캐리어 정리 · 무게 확인\n면세품·보조배터리·여권은 기내 가방에 분리', map: 'https://www.google.com/maps/dir/?api=1&origin=Don+Quijote+Tenjin+Honten&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' }
+          { time: '19:05–20:00', type: 'shop', title: '돈키호테 텐진본점 · 마지막 쇼핑', spot: 'donki', desc: 'ドン・キホーテ 天神本店 · 今泉1丁目 · 사시스에서 도보 3분\n기념품·과자·약·아기용품 마무리 쇼핑 · 면세는 여권 필수\n위탁수하물 성인 1인 15kg이라 무거운 음료·큰 상자는 조금만\n너무 붐비면 170m 옆 텐진니시도리점(08:00–05:00)으로 이동', map: 'https://www.google.com/maps/search/?api=1&query=Don+Quijote+Tenjin+Honten+Fukuoka', detail: '돈키호테 텐진본점 · 마지막 날 쇼핑\n\n• 위치: 사시스 텐진점과 같은 이마이즈미 1초메, 도보 약 3분\n• 대안: 텐진니시도리점 (大名1-15-41, 본점에서 170m, 08:00–다음 날 05:00)\n• 면세: 여권 원본 필요, 같은 날 합계 5,000엔(세전) 이상부터\n• 무게: 성인 1인 위탁수하물 15kg — 다음 날 체크인 전 무게 확인\n• 시간: 1/3 08:30 체크아웃이라 20:00 전후로 마무리하세요.' },
+          { time: '20:00–20:20', type: 'hotel', title: '돈키호테 → 호텔 복귀 · 짐 정리', spot: 'hotel', desc: '쇼핑 짐이 많으면 택시로 이동\n다음 날 귀국용 캐리어 정리 · 무게 확인\n면세품·보조배터리·여권은 기내 가방에 분리', map: 'https://www.google.com/maps/dir/?api=1&origin=Don+Quijote+Tenjin+Honten&destination=CROSS+LIFE+Hakata+Tenjin&travelmode=driving' }
         ]
       },
       {
@@ -1096,10 +1115,10 @@
         route: '호텔 → 후쿠오카공항 → 부산',
         note: '에어부산 BX0506은 11:55 출발입니다. 호텔 조식 후 08:30 체크아웃, 09:10까지 후쿠오카공항 국제선 터미널 도착을 목표로 하세요. 체크인 마감은 11:05입니다.',
         events: [
-          { time: '07:00–08:00', type: 'meal', title: '호텔 조식 · 최종 점검', desc: '여권·지갑·휴대폰·충전기·아기용품 확인\n객실 서랍과 욕실에 두고 온 물건 없는지 확인' },
-          { time: '08:30', type: 'hotel', title: '체크아웃', desc: '공식 체크아웃은 11:00이지만 항공편에 맞춰 일찍 출발\n캐리어 수량과 1인 15kg 위탁수하물 한도 확인' },
+          { time: '07:00–08:00', type: 'meal', title: '호텔 조식 · 최종 점검', spot: 'hotel', desc: '여권·지갑·휴대폰·충전기·아기용품 확인\n객실 서랍과 욕실에 두고 온 물건 없는지 확인' },
+          { time: '08:30', type: 'hotel', title: '체크아웃', spot: 'hotel', desc: '공식 체크아웃은 11:00이지만 항공편에 맞춰 일찍 출발\n캐리어 수량과 1인 15kg 위탁수하물 한도 확인' },
           { time: '08:40–09:10', type: 'transit', title: '호텔 → 후쿠오카공항 국제선', desc: '08:40 대형 택시 사전 예약 · 기사에게 「国際線ターミナル」 표시\n교통 변수에 대비해 09:10 도착 목표', map: 'https://www.google.com/maps/dir/?api=1&origin=CROSS+LIFE+Hakata+Tenjin&destination=Fukuoka+Airport+International+Terminal&travelmode=driving' },
-          { time: '09:10–11:20', type: 'transit', title: '수하물 위탁 · 출국 수속', desc: '국제선 3층 에어부산 카운터 체크인(마감 11:05) → 보안검색 → 출국심사\n탑승 마감 11:45 · 🍼 수유실은 국제선 3층(출국층)에 4곳, 1층에 2곳\n탑승구를 먼저 확인한 뒤 아기 식사·수유와 짧은 면세 쇼핑' },
+          { time: '09:10–11:20', type: 'transit', title: '수하물 위탁 · 출국 수속', spot: 'fukair', desc: '국제선 3층 에어부산 카운터 체크인(마감 11:05) → 보안검색 → 출국심사\n탑승 마감 11:45 · 🍼 수유실은 국제선 3층(출국층)에 4곳, 1층에 2곳\n탑승구를 먼저 확인한 뒤 아기 식사·수유와 짧은 면세 쇼핑' },
           { time: '11:55–13:00', type: 'flight', title: '에어부산 BX0506 · 후쿠오카→부산', desc: '후쿠오카공항 국제선 터미널 → 김해공항 국제선 · 직항 1시간 5분\n이코노미 · 성인 1인당 위탁수하물 15kg\n보조배터리는 위탁하지 않고 기내 휴대' }
         ]
       }
@@ -1444,44 +1463,24 @@
   </script>
   <script>
   (function () {
-    const H = [33.5877974, 130.4067145];
-    // [이름, 위도, 경도, 사진키(photos), 사진 없을 때 그림, 지도 이름표, 멀리 있어 늘 이름표 표시]
-    const P = {
-      airport: ['후쿠오카공항 국제선', 33.583849, 130.444176, 'fukair', '✈️', '후쿠오카공항', 1],
-      painstock: ['빵스톡 텐진점', 33.5916517, 130.4040419, 'painstock', '🥐', '빵스톡'],
-      mentaiju: ['원조 하카타 멘타이쥬', 33.5912507, 130.404067, 'mentaiju', '🍱', '멘타이쥬'],
-      toffee: ['TOFFEE park', 33.592068, 130.4043927, 'toffee', '☕', 'TOFFEE'],
-      deaibashi: ['나카스강 · 후쿠하쿠 만남 다리', 33.5921636, 130.4051074, 'nakasu', '🌉', '나카스강'],
-      canal: ['캐널시티 분수쇼', 33.5897402, 130.4109402, 'canal', '⛲', '캐널시티'],
-      musashiza: ['스미게키조 무사시자 (선택)', 33.5877896, 130.403946, 'musasiza', '🔥', '무사시자'],
-      sumiyoshi: ['스미요시 신사', 33.5858948, 130.4136385, 'sumiyoshi', '⛩️', '스미요시 신사'],
-      ohori: ['오호리공원 스타벅스', 33.5868433, 130.3781996, 'ohori', '🌳', '오호리공원', 1],
-      hyoutan: ['텐진 점심 · 효탄 스시 (솔라리아)', 33.5897505, 130.3989819, 'hyoutan', '🍣', '효탄 스시'],
-      iwataya: ['이와타야 본점 · 꼼데가르송', 33.588842, 130.397425, 'iwatayacdg', '🛍️', '이와타야'],
-      by: ['뷰티앤유스', 33.5890234, 130.3986403, 'beautyyouth', '👕', '뷰티앤유스'],
-      montbell: ['몽벨', 33.5878551, 130.398327, 'montbell', '🏔️', '몽벨'],
-      tenchika: ['텐진 지하상가 (남쪽 칼디 → 북쪽 끝까지)', 33.588149, 130.401265, 'tenchika', '🛍️', '텐진 지하상가'],
-      parco: ['파르코', 33.5907445, 130.3986652, 'parco', '🏬', '파르코'],
-      onebldg: ['원 후쿠오카 빌딩 · Bshop · 칸노코히', 33.5911487, 130.39945, 'bshop', '🏢', '원 빌딩'],
-      ikkei: ['이나바쵸 잇케이 · 저녁', 33.591512, 130.4005285, 'ikkei', '🍚', '잇케이'],
-      ashinaga: ['아시나가 · 맥주', 33.5872838, 130.4075335, 'ashinaga', '🍺', '아시나가'],
-      lalaport: ['라라포트 후쿠오카 · 건담', 33.5645229, 130.4383199, 'lalaport', '🤖', '라라포트', 1],
-      oishi: ['오오이시 스미요시점 · 모츠나베', 33.5841667, 130.4133333, 'oishi', '🍲', '오오이시'],
-      taketora: ['타케토라 교자 · 맥주', 33.5880133, 130.4066819, 'taketora', '🥟', '타케토라', 0, -50],
-      mario: ['스탠드 마리오 · 저녁 후보 (오오이시 대신)', 33.5879773, 130.4069843, 'mario', '🍝', '마리오(후보)', 0, 50],
-      riverain: ['호빵맨 어린이 박물관 (하카타 리버레인 5·6층)', 33.5951049, 130.4058425, 'anpanman', '🧸', '호빵맨 박물관', 0, -46],
-      asianart: ['후쿠오카 아시아 미술관 (같은 리버레인 건물 7·8층)', 33.595182, 130.4058401, 'asianart', '🖼️', '아시아 미술관', 0, 46],
-      mina: ['미나 텐진 (선택)', 33.5927599, 130.3985129, 'mina', '🏬', '미나 텐진'],
-      sashisu: ['사시스 텐진점 · 저녁', 33.5866579, 130.3999967, 'sashisu', '🍣', '사시스'],
-      donki: ['돈키호테 텐진본점', 33.5863485, 130.3980199, 'donki', '🐧', '돈키호테']
-    };
-    const DAYS = [
-      { d: 1, label: '1일차 12/30', color: '#ef4444', stops: [['airport','15:00'],['H','16:40'],['painstock','17:35'],['mentaiju','18:00'],['toffee','19:00'],['deaibashi','19:40'],['canal','20:00'],['musashiza','20:30'],['H','21:40']] },
-      { d: 2, label: '2일차 12/31', color: '#2563eb', stops: [['H','09:25'],['sumiyoshi','09:40'],['ohori','10:30'],['hyoutan','12:30'],['iwataya','13:40'],['by','14:05'],['montbell','14:25'],['tenchika','14:50'],['parco','15:40'],['onebldg','16:25'],['ikkei','17:10'],['H','18:50'],['ashinaga','19:00']] },
-      { d: 3, label: '3일차 1/1', color: '#16a34a', stops: [['H','10:00'],['lalaport','10:30'],['H','14:00'],['oishi','18:30'],['mario','18:30 후보',1],['H','20:20'],['taketora','20:30']] },
-      { d: 4, label: '4일차 1/2', color: '#9333ea', stops: [['H','09:40'],['riverain','10:00'],['asianart','11:30'],['H','13:30'],['mina','15:30'],['sashisu','17:30'],['donki','19:05'],['H','20:20']] },
-      { d: 5, label: '5일차 1/3', color: '#f59e0b', stops: [['H','08:40'],['airport','09:10']] }
-    ];
+    // 지도 동선은 일정(tripDays)의 spot 값과 장소 목록(spots)에서 자동으로 만들어집니다.
+    const H = [spots.hotel.lat, spots.hotel.lng];
+    const P = Object.fromEntries(Object.entries(spots).filter(([, v]) => v.lat).map(([k, v]) =>
+      [k, [v.name || v.ko, v.lat, v.lng, v.photo || '', v.emoji || '📍', v.short || v.ko, v.big ? 1 : 0, v.dx || 0]]));
+    const DAY_STYLE = { 1: ['1일차 12/30', '#ef4444'], 2: ['2일차 12/31', '#2563eb'], 3: ['3일차 1/1', '#16a34a'], 4: ['4일차 1/2', '#9333ea'], 5: ['5일차 1/3', '#f59e0b'] };
+    const DAYS = tripDays.map(day => {
+      const stops = [];
+      day.events.forEach(ev => {
+        if (!ev.spot) return;
+        if (ev.spot !== 'hotel' && !P[ev.spot]) { console.warn('지도 좌표가 없는 장소:', ev.spot, ev.title); return; }
+        const key = ev.spot === 'hotel' ? 'H' : ev.spot;
+        const t = String(ev.time).split('–')[0];
+        const last = stops[stops.length - 1];
+        if (last && last[0] === key && !ev.spotAlt) return;
+        stops.push(ev.spotAlt ? [key, t + ' 후보', 1] : [key, t]);
+      });
+      return { d: day.day, label: DAY_STYLE[day.day][0], color: DAY_STYLE[day.day][1], stops };
+    });
     const ZOOMS = [
       { days: [0, 2], label: '🔍 텐진 쇼핑 구역 크게', c: [33.5897, 130.3993], z: 17 },
       { days: [0, 1, 3, 4], label: '🔍 나카스·호텔 주변 크게', c: [33.5900, 130.4065], z: 16 },
