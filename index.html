@@ -1458,7 +1458,8 @@
       lalaport: ['라라포트 후쿠오카 · 건담', 33.5645229, 130.4383199, 'lalaport', '🤖', '라라포트', 1],
       oishi: ['오오이시 스미요시점 · 모츠나베', 33.5841667, 130.4133333, 'oishi', '🍲', '오오이시'],
       taketora: ['타케토라 교자 · 맥주', 33.5880133, 130.4066819, 'taketora', '🥟', '타케토라'],
-      riverain: ['하카타 리버레인 · 호빵맨 박물관 · 아시아 미술관', 33.5951049, 130.4058425, 'anpanman', '🧸', '호빵맨 박물관'],
+      riverain: ['호빵맨 어린이 박물관 (하카타 리버레인 5·6층)', 33.5951049, 130.4058425, 'anpanman', '🧸', '호빵맨 박물관', 0, -46],
+      asianart: ['후쿠오카 아시아 미술관 (같은 리버레인 건물 7·8층)', 33.595182, 130.4058401, 'asianart', '🖼️', '아시아 미술관', 0, 46],
       mina: ['미나 텐진 (선택)', 33.5927599, 130.3985129, 'mina', '🏬', '미나 텐진'],
       sashisu: ['사시스 텐진점 · 저녁', 33.5866579, 130.3999967, 'sashisu', '🍣', '사시스'],
       donki: ['돈키호테 텐진본점', 33.5863485, 130.3980199, 'donki', '🐧', '돈키호테']
@@ -1467,7 +1468,7 @@
       { d: 1, label: '1일차 12/30', color: '#ef4444', stops: [['airport','15:00'],['H','16:40'],['painstock','17:35'],['mentaiju','18:00'],['toffee','19:00'],['deaibashi','19:40'],['canal','20:00'],['musashiza','20:30'],['H','21:40']] },
       { d: 2, label: '2일차 12/31', color: '#2563eb', stops: [['H','09:25'],['sumiyoshi','09:40'],['ohori','10:30'],['hyoutan','12:30'],['iwataya','13:40'],['by','14:05'],['montbell','14:25'],['tenchika','14:50'],['parco','15:40'],['onebldg','16:25'],['ikkei','17:10'],['H','18:50'],['ashinaga','19:00']] },
       { d: 3, label: '3일차 1/1', color: '#16a34a', stops: [['H','10:00'],['lalaport','10:30'],['H','14:00'],['oishi','18:30'],['H','20:20'],['taketora','20:30']] },
-      { d: 4, label: '4일차 1/2', color: '#9333ea', stops: [['H','09:40'],['riverain','10:00'],['H','13:30'],['mina','15:30'],['sashisu','17:30'],['donki','19:05'],['H','20:20']] },
+      { d: 4, label: '4일차 1/2', color: '#9333ea', stops: [['H','09:40'],['riverain','10:00'],['asianart','11:30'],['H','13:30'],['mina','15:30'],['sashisu','17:30'],['donki','19:05'],['H','20:20']] },
       { d: 5, label: '5일차 1/3', color: '#f59e0b', stops: [['H','08:40'],['airport','09:10']] }
     ];
     const ZOOMS = [
@@ -1511,7 +1512,7 @@
     function card(color, n, p, hotel) {
       const pic = p.photo ? `style="background-image:url('${p.photo.thumb}')"` : '';
       return L.divIcon({ className: '', iconSize: [0, 0], iconAnchor: [0, 0],
-        html: `<div class="mk${hotel ? ' mk-hotel' : ''}${p.big ? ' mk-big' : ''}" style="--c:${color}"><div class="mk-ph" ${pic}>${p.photo ? '' : p.emoji}</div>${n ? `<div class="mk-no">${n}</div>` : ''}<div class="mk-lb">${p.short}</div></div>` });
+        html: `<div class="mk${hotel ? ' mk-hotel' : ''}${p.big ? ' mk-big' : ''}" style="--c:${color};${p.dx ? `margin-left:${p.dx}px` : ''}"><div class="mk-ph" ${pic}>${p.photo ? '' : p.emoji}</div>${n ? `<div class="mk-no">${n}</div>` : ''}<div class="mk-lb">${p.short}</div></div>` });
     }
     function popup(title, sub, p) {
       const img = p.photo ? `<img src="${p.photo.large}" alt="${p.photo.name}" loading="lazy">` : '';
@@ -1537,8 +1538,8 @@
         x.stops.forEach(([k, t]) => {
           if (k === 'H') return;
           n++;
-          const [name, lat, lng, pk, emoji, short, big] = P[k];
-          const p = { photo: ph(pk), emoji, short, big };
+          const [name, lat, lng, pk, emoji, short, big, dx] = P[k];
+          const p = { photo: ph(pk), emoji, short, big, dx };
           const ll = [lat, lng];
           bounds.push(ll);
           const label = `${x.label} · ${n}번`;
